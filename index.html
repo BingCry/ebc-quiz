@@ -4080,6 +4080,8 @@
   });
   document.getElementById('submitExamBtn').addEventListener('click',function(){
     if(!filter.exam)return;
+    var _done=0; filter.exam.forEach(function(id){if(document.getElementById(id).dataset.done)_done++;});
+    if(_done<50&&!confirm('還有 '+(50-_done)+' 題沒答，確定中途交卷？'))return;
     stopTimer();
     var used=fmt(Math.floor((Date.now()-examStart)/1000));
     var done=0,right=0;

@@ -4126,15 +4126,6 @@
     card.querySelector('.q-meta').appendChild(b);
   });
 
-  // 答對撒花
-  document.addEventListener('click',function(e){
-    var opt=e.target.closest('.opt'); if(!opt)return;
-    setTimeout(function(){ if(opt.classList.contains('is-correct')){
-      for(var i=0;i<14;i++){var c=document.createElement('div');
-        c.style.cssText='position:fixed;top:-10px;left:'+(Math.random()*100)+'vw;width:8px;height:12px;z-index:9999;pointer-events:none;border-radius:2px;background:'+['#f472b6','#38bdf8','#facc15','#4ade80','#a78bfa'][i%5]+';animation:confettiFall '+(1+Math.random())+'s ease-in forwards';
-        document.body.appendChild(c); setTimeout(function(el){el.remove()},2200,c);}
-    }},60);
-  });
   var modeBtn=document.getElementById('modeBtn');
   modeBtn.addEventListener('click',function(){
     var on=document.body.classList.toggle('show-answers');

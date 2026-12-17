@@ -258,12 +258,57 @@
     .exam-bar.show{display:flex}
     .exam-bar .mode-btn{background:#92400e;color:#fff;border-color:#92400e}
 
+    /* ===== Responsive layout: sidebar + content ===== */
+    .sidebar,.content{display:flex;flex-direction:column;gap:12px;min-width:0;width:100%}
+    .content>.sec-banner{margin-top:0}
+    .content>.sec-banner:not(:first-child){margin-top:10px}
     @media (min-width:900px){
-      .shell{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:start;max-width:1200px}
-      .hero,.score-bar,.tool-bar,.exam-bar,.nav-card{grid-column:1}
-      .sec-banner,.q-card{grid-column:2}
-      .hero{position:sticky;top:12px}
+      body{padding:20px 18px 84px}
+      .shell{display:grid;grid-template-columns:288px minmax(0,1fr);gap:18px;align-items:start;max-width:1240px}
+      .sidebar{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 6px 2px;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+      .sidebar::-webkit-scrollbar{width:6px}
+      .sidebar::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
+      .content{gap:14px}
+      .content>.sec-banner{position:sticky;top:16px;z-index:20;box-shadow:0 8px 22px rgba(30,58,138,.14)}
     }
+    @media (max-width:899px){
+      body{padding:12px 10px 84px}
+      .shell{max-width:760px;gap:12px}
+      .hero{padding:16px}
+      .hero-title{font-size:18px;line-height:1.35}
+      .score-row{align-items:flex-start}
+      .search-input{flex:1 1 100%}
+      .nav-link{flex:1 1 150px;white-space:normal;line-height:1.35}
+      .range-link{flex:1 1 68px!important}
+      .card{padding:14px}
+      .q-stem{font-size:16px}
+      .opt-txt{font-size:14px}
+      .content>.sec-banner{position:sticky;top:8px;z-index:20;box-shadow:0 8px 20px rgba(30,58,138,.13)}
+    }
+    @media (max-width:420px){
+      .nav-link{flex-basis:100%}
+      .range-link{flex-basis:64px!important}
+      .mode-btn{padding:7px 10px}
+    }
+    /* ===== Visual polish (clear hierarchy, no celebration overlay) ===== */
+    body{background:radial-gradient(900px 420px at 12% -8%,rgba(59,130,246,.20),transparent 60%),radial-gradient(760px 380px at 96% 0%,rgba(16,185,129,.14),transparent 55%),linear-gradient(180deg,#eaf1fb 0%,var(--bg) 340px)}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b1e4b 0%,#1d4ed8 62%,#0ea5a4 130%);border:1px solid rgba(255,255,255,.22);box-shadow:0 16px 36px rgba(30,58,138,.28)}
+    .hero::after{content:"";position:absolute;right:-52px;top:-52px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.30),rgba(255,255,255,0) 68%);pointer-events:none}
+    .hero-title,.hero-sub{position:relative;z-index:1}
+    .score-bar,.tool-bar,.nav-card{border-color:#dbe6f5;box-shadow:0 8px 24px rgba(15,23,42,.07)}
+    .sec-banner{background:linear-gradient(90deg,#dbeafe,#ecfdf5);border-color:#bfdbfe;backdrop-filter:blur(8px)}
+    .q-card{border-color:#dbe6f5;box-shadow:0 6px 20px rgba(15,23,42,.06)}
+    .q-card:hover{box-shadow:0 14px 34px rgba(15,23,42,.13)}
+    .badge-idx{background:linear-gradient(135deg,var(--pri-dark),var(--pri));box-shadow:0 4px 10px rgba(29,78,216,.28)}
+    .nav-link.primary{background:linear-gradient(135deg,var(--pri-dark),var(--pri));box-shadow:0 8px 18px rgba(29,78,216,.26)}
+    .confirm-btn{background:linear-gradient(135deg,var(--pri-dark),var(--pri));box-shadow:0 10px 22px rgba(29,78,216,.28)}
+    .back-top{background:linear-gradient(135deg,var(--pri-dark),var(--pri));z-index:60}
+    .search-input:focus{outline:3px solid rgba(59,130,246,.28);border-color:var(--pri);background:#fff}
+    .mode-btn:focus-visible,.nav-link:focus-visible,.opt:focus-visible{outline:3px solid rgba(59,130,246,.38);outline-offset:2px}
+    .opt:hover{border-color:#93c5fd;background:#f8fbff}
+    .opt.is-correct:hover{background:var(--ok-bg)}
+    .opt.is-wrong:hover{background:#fef2f2}
+    img{max-width:100%;height:auto;border-radius:10px}
 
     .q-card{transition:transform .25s ease,box-shadow .25s ease}
     .q-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,23,42,.12)}
@@ -275,11 +320,11 @@
     .progress-fill{transition:width .5s cubic-bezier(.22,1,.36,1)}
     @keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
     .feedback-box.wrong.show{animation:shake .45s ease}
-    @keyframes confettiFall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
   </style>
 </head>
 <body id="top">
   <div class="shell">
+    <aside class="sidebar">
     <header class="hero">
       <h1 class="hero-title">EBC 112-115 全題庫刷題（304 題）</h1>
       <p class="hero-sub">112-115 全部範圍合併刷：差異題新舊兩版都保留並標註版本（1-49、2-37、3-120 各兩張卡；2-08 為 112-113 版、2-121 為 114-115 新增）・點選選項立即判對錯，複選題選好後按「確認答案」</p>
@@ -301,6 +346,8 @@
       <a class="nav-link" href="#sec-2">第二類 電子商務概論 (2-01–2-121，含 2-08)</a>
       <a class="nav-link" href="#sec-3">第三類 企業電子化概論 (3-01–3-120)</a>
     </nav><nav class="nav-card" id="rangeNav"><span style="width:100%;font-weight:800;color:var(--pri-dark)">區塊練習（每 50 題）</span><a class="nav-link range-link" href="#" data-from="1" data-to="50">1–50</a><a class="nav-link range-link" href="#" data-from="51" data-to="100">51–100</a><a class="nav-link range-link" href="#" data-from="101" data-to="150">101–150</a><a class="nav-link range-link" href="#" data-from="151" data-to="200">151–200</a><a class="nav-link range-link" href="#" data-from="201" data-to="250">201–250</a><a class="nav-link range-link" href="#" data-from="251" data-to="300">251–300</a><a class="nav-link range-link" href="#" data-from="301" data-to="304">301–304</a><a class="nav-link range-link" href="#" data-from="1" data-to="304">全部</a></nav>
+    </aside>
+    <main class="content">
     <div class="sec-banner" id="sec-1">第一類：網路基礎建設（共 61 題）</div>
       <article class="card q-card" id="q-1-01" data-answer="C" data-multi="0">
         <div class="q-meta">
@@ -3952,6 +3999,7 @@
           <div class="feedback-title">✓ 標準答案：D. 消費協同商務：針對消費者端提出的個別需求，進行預判如何解決與回覆</div>
         </div>
       </article>
+    </main>
   </div>
   <a class="back-top" href="#top">↑ 頂部</a>
 <script>

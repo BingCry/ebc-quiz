@@ -320,6 +320,28 @@
     .progress-fill{transition:width .5s cubic-bezier(.22,1,.36,1)}
     @keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
     .feedback-box.wrong.show{animation:shake .45s ease}
+
+    /* ===== Transitions: category / range / mode switching ===== */
+    .nav-card{min-width:0}
+    .nav-link{min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:break-word;line-height:1.4;transition:transform .15s ease,background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+    .nav-card:not(#rangeNav) .nav-link{flex:1 1 100%;font-size:12.5px;padding:10px 12px}
+    .range-link{white-space:normal}
+    .nav-link,.mode-btn{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+    .nav-link:active,.mode-btn:active{transform:scale(.97)}
+    .nav-link.is-active{background:linear-gradient(135deg,var(--pri-dark),var(--pri));border-color:var(--pri-dark);color:#fff;box-shadow:0 8px 18px rgba(29,78,216,.28)}
+    .nav-link.just-clicked{animation:navPulse .5s ease-out}
+    @keyframes navPulse{0%{box-shadow:0 0 0 0 rgba(59,130,246,.45)}100%{box-shadow:0 0 0 14px rgba(59,130,246,0)}}
+    .ripple{position:absolute;border-radius:50%;background:rgba(59,130,246,.35);transform:scale(0);opacity:.9;animation:ripple .55s ease-out forwards;pointer-events:none}
+    .nav-link.primary .ripple,.nav-link.is-active .ripple,.mode-btn.on .ripple{background:rgba(255,255,255,.5)}
+    @keyframes ripple{to{transform:scale(4);opacity:0}}
+    .content{scroll-margin-top:12px}
+    .enter-item{animation:itemIn .5s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--enter-delay,0ms);will-change:opacity,transform}
+    .sec-banner.enter-item{animation-name:bannerIn}
+    @keyframes itemIn{from{opacity:0;transform:translateY(18px) scale(.995)}to{opacity:1;transform:none}}
+    @keyframes bannerIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+    @media (max-width:899px){
+      .nav-card:not(#rangeNav) .nav-link{flex:1 1 100%;font-size:13px}
+    }
   </style>
 </head>
 <body id="top">
@@ -4014,6 +4036,55 @@
   var examInfo=document.getElementById('examInfo'), examTimer=document.getElementById('examTimer');
   // 篩選狀態（可疊加）
   var filter={from:1,to:total,wrongOnly:false,multiOnly:false,query:'',exam:null};
+  // ===== 轉場：淡入滑入 / 點擊回饋 / 平滑捲動到題目區 =====
+  var contentEl=document.querySelector('.content');
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function firstVisibleCard(){for(var i=0;i<cards.length;i++){if(cards[i].style.display!=='none')return cards[i];}return null;}
+  function animateContent(startEl){
+    if(reduceMotion||!contentEl)return;
+    var kids=[].slice.call(contentEl.children).filter(function(el){return el.style.display!=='none';});
+    var idx=startEl?kids.indexOf(startEl):0; if(idx<0)idx=0;
+    kids.slice(idx,idx+12).forEach(function(el,i){
+      el.classList.add('in');
+      el.classList.remove('enter-item'); void el.offsetWidth;
+      el.style.setProperty('--enter-delay',(i*45)+'ms');
+      el.classList.add('enter-item');
+      setTimeout(function(){el.classList.remove('enter-item');el.style.removeProperty('--enter-delay');},900+i*45);
+    });
+  }
+  function absoluteTop(el){var y=0;while(el){y+=el.offsetTop||0;el=el.offsetParent;}return y;}
+  function scrollToQuestion(el,offset){
+    var y=el?absoluteTop(el)-(offset||12):absoluteTop(contentEl)-12;
+    window.scrollTo({top:Math.max(0,y),behavior:reduceMotion?'auto':'smooth'});
+  }
+  function transitionTo(startEl,scrollEl,offset){
+    animateContent(startEl);
+    requestAnimationFrame(function(){scrollToQuestion(scrollEl,offset);});
+  }
+  function setActiveLink(selector,el){
+    document.querySelectorAll(selector).forEach(function(a){a.classList.toggle('is-active',a===el);});
+  }
+  document.querySelectorAll('.nav-link,.mode-btn').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      if(reduceMotion)return;
+      var r=btn.getBoundingClientRect(), d=Math.max(r.width,r.height);
+      var rip=document.createElement('span'); rip.className='ripple';
+      rip.style.width=rip.style.height=d+'px';
+      rip.style.left=((e.clientX||r.left+r.width/2)-r.left-d/2)+'px';
+      rip.style.top=((e.clientY||r.top+r.height/2)-r.top-d/2)+'px';
+      btn.appendChild(rip); setTimeout(function(){rip.remove();},600);
+      if(btn.classList.contains('nav-link')){
+        btn.classList.remove('just-clicked'); void btn.offsetWidth; btn.classList.add('just-clicked');
+        setTimeout(function(){btn.classList.remove('just-clicked');},550);
+      }
+    });
+  });
+  (function(){
+    var cat=document.querySelector('.nav-card:not(#rangeNav) .nav-link');
+    if(cat)cat.classList.add('is-active');
+    var ranges=document.querySelectorAll('.range-link');
+    if(ranges.length)ranges[ranges.length-1].classList.add('is-active');
+  })();
   function applyFilter(){
     var q=filter.query.trim().toLowerCase(), shown=0;
     cards.forEach(function(c,i){
@@ -4103,7 +4174,7 @@
   // 錯題本切換
   wrongBtn.addEventListener('click',function(){
     filter.wrongOnly=!filter.wrongOnly; saveWrong(); applyFilter();
-    window.scrollTo({top:0,behavior:'smooth'});
+    transitionTo(firstVisibleCard(),firstVisibleCard(),12);
   });
   // 錯題重刷：重置錯題（保留錯題標記，答對才移出）
   redoBtn.addEventListener('click',function(){
@@ -4111,13 +4182,29 @@
     if(!wrong.length){alert('錯題本是空的 🎉');return;}
     wrong.forEach(resetCard);
     saveProgress(); update(); applyFilter();
-    window.scrollTo({top:0,behavior:'smooth'});
+    transitionTo(firstVisibleCard(),firstVisibleCard(),12);
+  });
+  // 分類切換
+  document.querySelectorAll('.nav-card:not(#rangeNav) .nav-link').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();
+      setActiveLink('.nav-card:not(#rangeNav) .nav-link',a);
+      filter.from=1; filter.to=total; applyFilter();
+      var ranges=document.querySelectorAll('.range-link');
+      if(ranges.length)setActiveLink('.range-link',ranges[ranges.length-1]);
+      var banner=document.getElementById(a.getAttribute('href').slice(1));
+      if(!banner||banner.style.display==='none'){transitionTo(firstVisibleCard(),firstVisibleCard(),12);return;}
+      var card=banner.nextElementSibling;
+      while(card&&!card.classList.contains('q-card'))card=card.nextElementSibling;
+      transitionTo(banner,card,72);
+    });
   });
   // 區塊練習
   document.querySelectorAll('.range-link').forEach(function(a){
     a.addEventListener('click',function(e){e.preventDefault();
+      setActiveLink('.range-link',a);
       filter.from=+a.dataset.from; filter.to=+a.dataset.to; applyFilter();
-      window.scrollTo({top:0,behavior:'smooth'});
+      var plain=(filter.from===1&&filter.to===total&&!filter.wrongOnly&&!filter.multiOnly&&!filter.exam&&!filter.query.trim());
+      transitionTo(plain?contentEl.firstElementChild:firstVisibleCard(),plain?null:firstVisibleCard(),12);
     });
   });
   // 只看複選
@@ -4125,10 +4212,12 @@
     filter.multiOnly=!filter.multiOnly;
     multiBtn.classList.toggle('on',filter.multiOnly);
     multiBtn.textContent=filter.multiOnly?'顯示全部題型':'只看複選題';
-    applyFilter(); window.scrollTo({top:0,behavior:'smooth'});
+    applyFilter(); transitionTo(firstVisibleCard(),firstVisibleCard(),12);
   });
   // 搜尋
-  searchInput.addEventListener('input',function(){filter.query=searchInput.value;applyFilter();});
+  var searchAnimT=null;
+  searchInput.addEventListener('input',function(){filter.query=searchInput.value;applyFilter();
+    clearTimeout(searchAnimT); searchAnimT=setTimeout(function(){animateContent(firstVisibleCard());},260);});
   // 隨機模考
   var examStart=0, examInt=null;
   function fmt(sec){var m=Math.floor(sec/60),s=sec%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
@@ -4143,7 +4232,7 @@
     examInfo.textContent='🎯 模考 50 題進行中';
     examStart=Date.now(); examTimer.textContent='00:00'; stopTimer();
     examInt=setInterval(function(){examTimer.textContent=fmt(Math.floor((Date.now()-examStart)/1000));},500);
-    window.scrollTo({top:0,behavior:'smooth'});
+    transitionTo(firstVisibleCard(),firstVisibleCard(),12);
   });
   document.getElementById('submitExamBtn').addEventListener('click',function(){
     if(!filter.exam)return;
@@ -4160,7 +4249,7 @@
   });
   document.getElementById('exitExamBtn').addEventListener('click',function(){
     stopTimer(); filter.exam=null; examBar.classList.remove('show'); applyFilter();
-    window.scrollTo({top:0,behavior:'smooth'});
+    transitionTo(contentEl.firstElementChild,null,12);
   });
   // 背題模式
 
@@ -4186,6 +4275,7 @@
       });
     });
     modeBtn.textContent=on?'切換刷題模式':'切換背題模式';
+    animateContent(firstVisibleCard());
   });
   // 重新開始：清進度（錯題本保留）
   document.getElementById('resetBtn').addEventListener('click',function(){

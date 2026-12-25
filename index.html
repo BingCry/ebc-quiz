@@ -1096,6 +1096,19 @@
     body.focus-mode .content{max-width:860px;margin:0 auto;width:100%}
     body.focus-mode .q-card{font-size:1.05em}
     @media (prefers-reduced-motion:reduce){.top-progress-fill{transition:none}}
+
+    /* ===== Sidebar title fix 2026-12-26: title one line + collapse/dark pills top-right ===== */
+    .sidebar .hero{padding-top:2px}
+    .sidebar .hero::before{margin:0 0 18px;padding-right:132px}
+    #collapseBtn,#darkBtn{position:absolute;top:0;z-index:2;border:1px solid #c3d0e0;background:#fff;color:#223149;font-size:12px;font-weight:700;line-height:1;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+    #darkBtn{right:0}
+    #collapseBtn{right:68px}
+    #collapseBtn:hover,#darkBtn:hover{border-color:#4a6284}
+    html.dark #collapseBtn,html.dark #darkBtn{background:#1e2a3d;border-color:#34465f;color:#e8eef7}
+    html.dark #collapseBtn:hover,html.dark #darkBtn:hover{border-color:#7d97b8;background:#27374e}
+    .sidebar .hero-title{font-size:27px;line-height:1.15;padding-right:0;white-space:nowrap;letter-spacing:-.01em}
+    .sidebar .hero-title span{font-size:16px;margin-top:7px}
+    @media (max-width:899px){.sidebar .hero-title{font-size:26px}}
 </style>
 <script>try{var _t=localStorage.getItem('ebc-theme');if(_t==='dark'||(!_t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}</script>
 </head>

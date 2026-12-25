@@ -340,9 +340,34 @@
     @media (max-width:899px){
       .nav-card:not(#rangeNav) .nav-link{flex:1 1 100%;font-size:13px}
     }
-  </style>
+  
+    /* ===== Beautify 2026-12-26: ShaderGradient-style mesh + GSAP, native scroll (no Lenis wheel hijack) ===== */
+    :root{--pri:#4f46e5;--pri-dark:#312e81;--pri-bg:#eef2ff}
+    html{scroll-behavior:smooth}
+    body{background:#eef2ff}
+    .bg-mesh{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#e0e7ff,#f0fdfa 45%,#fff7ed)}
+    .bg-mesh i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+    .bg-mesh i:nth-child(1){width:55vw;height:55vw;left:-18vw;top:-22vw;background:#818cf8;animation:drift1 22s ease-in-out infinite alternate}
+    .bg-mesh i:nth-child(2){width:48vw;height:48vw;right:-16vw;top:8vh;background:#5eead4;animation:drift2 26s ease-in-out infinite alternate}
+    .bg-mesh i:nth-child(3){width:42vw;height:42vw;left:28vw;bottom:-24vw;background:#fcd34d;opacity:.38;animation:drift1 30s ease-in-out infinite alternate-reverse}
+    @keyframes drift1{to{transform:translate(9vw,6vh) scale(1.15)}}
+    @keyframes drift2{to{transform:translate(-8vw,10vh) scale(.9)}}
+    .shell{position:relative;z-index:1}
+    .hero{background:linear-gradient(120deg,#1e1b4b,#4f46e5 45%,#0d9488 110%);background-size:180% 180%;animation:heroGrad 14s ease infinite;border-radius:20px;padding:22px}
+    @keyframes heroGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .hero-title{font-size:22px;line-height:1.3}
+    .score-bar,.tool-bar,.nav-card,.exam-bar{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:16px}
+    .q-card{background:#fff;border-radius:18px}
+    .sec-banner{background:linear-gradient(90deg,rgba(224,231,255,.96),rgba(204,251,241,.96));border-radius:14px}
+    .progress{height:10px}
+    .progress-fill{background:linear-gradient(90deg,#6366f1,#14b8a6,#f59e0b)}
+    .opt{border-radius:13px;background:#fff}
+    .opt:hover{border-color:#a5b4fc;background:#eef2ff}
+    .mode-btn.on,.nav-link.is-active{background:linear-gradient(135deg,#312e81,#4f46e5)}
+    @media (prefers-reduced-motion:reduce){.bg-mesh i,.hero{animation:none}}
+</style>
 </head>
-<body id="top">
+<body id="top"><div class="bg-mesh" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="shell">
     <aside class="sidebar">
     <header class="hero">
@@ -4705,6 +4730,15 @@
   }else{document.querySelectorAll('.card').forEach(function(c){c.classList.add('in');});}
   applyFilter();
 })();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+(function(){try{
+ if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ gsap.from('.hero',{y:-18,opacity:0,duration:.7,ease:'power3.out',clearProps:'all'});
+ gsap.from('.sidebar .score-bar,.sidebar .tool-bar,.sidebar .nav-card',{y:16,opacity:0,duration:.6,stagger:.08,ease:'power3.out',clearProps:'all',delay:.15});
+}catch(e){}})();
 </script>
 </body>
 </html>

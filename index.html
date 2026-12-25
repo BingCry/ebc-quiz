@@ -365,7 +365,7 @@
     .opt:hover{border-color:#a5b4fc;background:#eef2ff}
     .mode-btn.on,.nav-link.is-active{background:linear-gradient(135deg,#312e81,#4f46e5)}
     @media (prefers-reduced-motion:reduce){.bg-mesh i,.hero{animation:none}}
-    /* ===== FX 2026-12-26: correct bounce / progress shimmer / wrong flip (no confetti) ===== */
+    /* ===== FX 2026-12-26: correct bounce / progress shimmer / wrong fade (no confetti) ===== */
     @keyframes correctBounce{0%{transform:scale(1)}30%{transform:scale(1.018) translateY(-4px)}55%{transform:scale(.997) translateY(1px)}75%{transform:scale(1.008) translateY(-2px)}100%{transform:scale(1)}}
     .q-card.just-correct{animation:correctBounce .55s cubic-bezier(.22,1.4,.36,1);border-color:#6ee7b7!important;box-shadow:0 12px 30px rgba(16,185,129,.22)}
     @keyframes optPop{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
@@ -375,10 +375,9 @@
     .progress-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);animation:progressShine 1.8s ease-in-out infinite}
     @keyframes progressFlow{to{background-position:220% 0}}
     @keyframes progressShine{55%,100%{transform:translateX(120%)}}
-    .content{perspective:1200px}
-    @keyframes wrongFlip{0%{opacity:0;transform:rotateX(-72deg) translateY(14px)}60%{opacity:1;transform:rotateX(8deg)}100%{opacity:1;transform:rotateX(0)}}
-    .q-card.flip-in{animation:wrongFlip .6s cubic-bezier(.22,1,.36,1) both;transform-origin:top center;backface-visibility:hidden}
-    @media (prefers-reduced-motion:reduce){.q-card.just-correct,.q-card.just-correct .opt.is-correct,.q-card.flip-in,.progress-fill,.progress-fill::after{animation:none}}
+    @keyframes wrongFade{from{opacity:0}to{opacity:1}}
+    .q-card.fade-in{animation:wrongFade .22s ease-out both}
+    @media (prefers-reduced-motion:reduce){.q-card.just-correct,.q-card.just-correct .opt.is-correct,.q-card.fade-in,.progress-fill,.progress-fill::after{animation:none}}
 
 
     /* ===== Sidebar redo + resume 2026-12-26 ===== */
@@ -4796,19 +4795,19 @@
     }
   });
   saveWrong(); update();
-  function flipWrongCards(){var vis=cards.filter(function(c){return c.dataset.wrong==='1'&&c.style.display!=='none';});vis.slice(0,30).forEach(function(c,i){c.classList.remove('flip-in');c.style.animationDelay=(i*55)+'ms';void c.offsetWidth;c.classList.add('flip-in');setTimeout(function(){c.classList.remove('flip-in');c.style.animationDelay='';},750+i*55);});}
+  function fadeWrongCards(){if(reduceMotion)return;var vis=cards.filter(function(c){return c.dataset.wrong==='1'&&c.style.display!=='none';});vis.slice(0,12).forEach(function(c){c.classList.remove('fade-in','enter-item');void c.offsetWidth;c.classList.add('fade-in');setTimeout(function(){c.classList.remove('fade-in');},260);});}
   // 錯題本切換
   wrongBtn.addEventListener('click',function(){
-    filter.wrongOnly=!filter.wrongOnly; saveWrong(); applyFilter(); if(filter.wrongOnly)flipWrongCards();
-    transitionTo(firstVisibleCard(),firstVisibleCard(),12);
+    filter.wrongOnly=!filter.wrongOnly; saveWrong(); applyFilter(); if(filter.wrongOnly)fadeWrongCards();
+    requestAnimationFrame(function(){scrollToQuestion(firstVisibleCard(),12);});
   });
   // 錯題重刷：重置錯題（保留錯題標記與連對進度，連對 3 次才移出）
   redoBtn.addEventListener('click',function(){
     var wrong=cards.filter(function(c){return c.dataset.wrong==='1';});
     if(!wrong.length){alert('錯題本是空的 🎉');return;}
     wrong.forEach(resetCard);
-    saveProgress(); update(); applyFilter(); flipWrongCards();
-    transitionTo(firstVisibleCard(),firstVisibleCard(),12);
+    saveProgress(); update(); applyFilter(); fadeWrongCards();
+    requestAnimationFrame(function(){scrollToQuestion(firstVisibleCard(),12);});
   });
   // 分類切換
   document.querySelectorAll('.nav-card:not(#rangeNav) .nav-link').forEach(function(a){

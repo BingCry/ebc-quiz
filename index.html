@@ -422,18 +422,144 @@
     }
     @media (prefers-reduced-motion:reduce){.q-card.resume-highlight{animation:none}}
 
+
+    /* ===== Sidebar minimal white + large type 2026-12-26 ===== */
+    .sidebar{background:#fff;border:1px solid #ececec;border-radius:24px;padding:26px 22px 14px;gap:0;box-shadow:none}
+    .sidebar .hero{background:#fff;color:#111;border:none;border-radius:0;padding:0 0 22px;box-shadow:none;animation:none;overflow:visible}
+    .sidebar .hero::after{display:none}
+    .sidebar .hero::before{content:"EBC · 114–115";display:block;font-size:11px;font-weight:700;letter-spacing:.22em;color:#9ca3af;border:none;border-radius:0;padding:0;margin:0 0 14px}
+    .sidebar .hero-title{font-size:30px;font-weight:850;line-height:1.18;letter-spacing:-.03em;color:#111}
+    .sidebar .hero-sub{font-size:13px;line-height:1.75;color:#6b7280;margin-top:12px}
+    .sidebar .score-bar,.sidebar .tool-bar,.sidebar .nav-card,.sidebar .exam-bar{background:#fff;backdrop-filter:none;border:none;border-top:1px solid #eee;border-radius:0;box-shadow:none;padding:20px 0}
+    .sidebar .score-row{gap:14px}
+    .sidebar #scoreText{font-size:20px;font-weight:850;line-height:1.35;letter-spacing:-.02em;color:#111}
+    .sidebar .score-row>span:last-child{gap:8px}
+    .sidebar .mode-btn{border:1px solid #e5e7eb;background:#fff;color:#111;font-size:13px;font-weight:700;padding:9px 6px;border-radius:999px;min-height:38px;box-shadow:none}
+    .sidebar .mode-btn:hover{background:#fafafa;border-color:#111;transform:none;box-shadow:none}
+    .sidebar .mode-btn.on{background:#111;border-color:#111;color:#fff}
+    .sidebar .progress{height:4px;margin-top:16px;background:#eee;border-radius:999px}
+    .sidebar .progress-fill{background:#111;background-size:auto;animation:none}
+    .sidebar .progress-fill::after{display:none}
+    .sidebar .tool-bar{gap:8px}
+    .sidebar .search-input{min-height:44px;border:1px solid transparent;border-radius:12px;padding:10px 14px;font-size:14px;background:#f7f7f7;color:#111}
+    .sidebar .search-input:focus{outline:none;border-color:#111;background:#fff}
+    .sidebar #examBtn{background:#111;color:#fff;border-color:#111;font-size:14px;padding:12px 6px}
+    .sidebar #examBtn:hover{background:#262626;border-color:#262626}
+    .sidebar .nav-card{gap:0}
+    .sidebar .nav-card:not(#rangeNav) .nav-link{gap:14px;font-size:15px;font-weight:700;line-height:1.45;padding:15px 2px;border:none;border-bottom:1px solid #f0f0f0;border-radius:0;background:#fff;color:#111}
+    .sidebar .nav-card:not(#rangeNav) .nav-link:last-child{border-bottom:none}
+    .sidebar .nav-card:not(#rangeNav) .nav-link::before{width:auto;height:auto;display:block;border-radius:0;background:none;color:#c4c4c4;font-size:12px;font-weight:800;letter-spacing:.08em}
+    .sidebar .nav-card:not(#rangeNav) .nav-link.is-active{background:#fff;color:#111;box-shadow:inset 3px 0 0 #111;padding-left:12px}
+    .sidebar .nav-card:not(#rangeNav) .nav-link.is-active::before{background:none;color:#111}
+    .sidebar #rangeNav{grid-template-columns:repeat(3,1fr);gap:8px}
+    .sidebar #rangeNav>span{font-size:15px;font-weight:850;letter-spacing:-.01em;color:#111!important;margin-bottom:6px}
+    .sidebar .range-link{padding:10px 4px;border:1px solid #e5e7eb;border-radius:999px;background:#fff;color:#111;font-size:13px;font-weight:700}
+    .sidebar .nav-link:hover{transform:none;border-color:#e5e7eb;background:#fafafa;box-shadow:none}
+    .sidebar .range-link:hover{border-color:#111;background:#fff}
+    .sidebar .range-link.is-active{background:#111;border-color:#111;color:#fff}
+    .sidebar .exam-bar{background:#fffbeb;border-top:1px solid #fde68a;padding:16px 0}
+    .sidebar .mode-btn:focus-visible,.sidebar .nav-link:focus-visible{outline:2px solid #111;outline-offset:2px}
+    @media (min-width:900px){.sidebar{padding:28px 24px 16px;scrollbar-color:#ddd transparent}.sidebar::-webkit-scrollbar-thumb{background:#ddd}}
+    @media (max-width:899px){
+      .sidebar{border-radius:20px;padding:22px 18px 10px}
+      .sidebar .hero{padding:0 0 18px}
+      .sidebar .hero-title{font-size:27px}
+      .sidebar .score-bar,.sidebar .tool-bar,.sidebar .nav-card{padding:18px 0;border-radius:0}
+      .sidebar #scoreText{font-size:19px}
+    }
+
+
+    /* ===== Features 2026-12-26: keyboard / per-question timer / trend / sprint / dark ===== */
+    .badge-time{background:#f3f4f6;color:#6b7280;font-size:12px;font-weight:700;padding:3px 9px;border-radius:7px;font-variant-numeric:tabular-nums}
+    .q-card.kb-current{border-color:#111;box-shadow:0 0 0 1px #111}
+    .trend-box{margin-top:14px;color:#111}
+    .trend-box svg{display:block;width:100%;height:36px}
+    .trend-cap{font-size:12px;color:#6b7280;margin-top:6px;line-height:1.5}
+    .sidebar #sprintBtn{grid-column:1/-1}
+    .sprint-bar{display:none;background:#111;color:#fff;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14px;font-weight:800;align-items:center;gap:10px;flex-wrap:wrap}
+    .sprint-bar.show{display:flex}
+    .sprint-bar .mode-btn{background:#fff;color:#111;border-color:#fff}
+    .sidebar .hero-title{padding-right:86px}
+    #darkBtn{position:absolute;top:0;right:0;border:1px solid #e5e7eb;background:#fff;color:#111;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;z-index:2}
+    #darkBtn:hover{border-color:#111}
+    /* dark mode */
+    html.dark body{background:#0d1017;color:#e5e7eb}
+    html.dark .bg-mesh{background:linear-gradient(180deg,#111827,#0d1017 55%,#111827)}
+    html.dark .bg-mesh i{opacity:.18}
+    html.dark .sidebar{background:#161a22;border-color:#262c38}
+    html.dark .sidebar .hero{background:#161a22;color:#f3f4f6}
+    html.dark .sidebar .hero-title{color:#f9fafb}
+    html.dark .sidebar .hero-sub{color:#9ca3af}
+    html.dark .sidebar .score-bar,html.dark .sidebar .tool-bar,html.dark .sidebar .nav-card{background:#161a22;border-top-color:#262c38}
+    html.dark .sidebar #scoreText{color:#f9fafb}
+    html.dark .sidebar .mode-btn{background:#161a22;border-color:#333b4a;color:#e5e7eb}
+    html.dark .sidebar .mode-btn:hover{background:#1c212c;border-color:#e5e7eb}
+    html.dark .sidebar .mode-btn.on{background:#f9fafb;border-color:#f9fafb;color:#111}
+    html.dark .sidebar .progress{background:#262c38}
+    html.dark .sidebar .progress-fill{background:#f9fafb}
+    html.dark .trend-box{color:#f9fafb}
+    html.dark .trend-cap{color:#9ca3af}
+    html.dark .sidebar .search-input{background:#1c212c;color:#f3f4f6}
+    html.dark .sidebar .search-input:focus{border-color:#f9fafb;background:#161a22}
+    html.dark .sidebar #examBtn{background:#f9fafb;color:#111;border-color:#f9fafb}
+    html.dark .sidebar #examBtn:hover{background:#e5e7eb;border-color:#e5e7eb}
+    html.dark .sidebar .nav-card:not(#rangeNav) .nav-link{background:#161a22;color:#e5e7eb;border-bottom-color:#262c38}
+    html.dark .sidebar .nav-card:not(#rangeNav) .nav-link::before{color:#4b5563}
+    html.dark .sidebar .nav-card:not(#rangeNav) .nav-link.is-active{background:#161a22;color:#fff;box-shadow:inset 3px 0 0 #f9fafb}
+    html.dark .sidebar .nav-card:not(#rangeNav) .nav-link.is-active::before{color:#fff}
+    html.dark .sidebar #rangeNav>span{color:#f9fafb!important}
+    html.dark .sidebar .range-link{background:#161a22;border-color:#333b4a;color:#e5e7eb}
+    html.dark .sidebar .range-link:hover{border-color:#f9fafb;background:#161a22}
+    html.dark .sidebar .range-link.is-active{background:#f9fafb;border-color:#f9fafb;color:#111}
+    html.dark .sidebar .nav-link:hover{background:#1c212c}
+    html.dark #darkBtn{background:#161a22;border-color:#333b4a;color:#f3f4f6}
+    html.dark .sprint-bar{background:#f9fafb;color:#111}
+    html.dark .sprint-bar .mode-btn{background:#111;color:#fff;border-color:#111}
+    html.dark .sec-banner{background:linear-gradient(90deg,#1e2433,#14251f);border-color:#2b3242;color:#e5e7eb}
+    html.dark .q-card{background:#161a22;border-color:#262c38;box-shadow:none}
+    html.dark .q-card.kb-current{border-color:#f9fafb;box-shadow:0 0 0 1px #f9fafb}
+    html.dark .q-meta{border-bottom-color:#262c38}
+    html.dark .q-stem{color:#f3f4f6}
+    html.dark .badge-cat,html.dark .badge-time{background:#232936;color:#cbd5e1}
+    html.dark .badge-ver{background:#1e2a4a;color:#bfdbfe}
+    html.dark .badge-multi{background:#3a2f14;color:#fcd34d}
+    html.dark .badge-wrong-streak{background:#3a1a1a;color:#fca5a5;border-color:#7f1d1d}
+    html.dark .badge-wrong-streak.done{background:#12352a;color:#6ee7b7;border-color:#065f46}
+    html.dark .opt{background:#1c212c;border-color:#2b3242;color:#e5e7eb}
+    html.dark .opt:hover{border-color:#4b5563;background:#212735}
+    html.dark .opt-key{background:#2b3242;color:#cbd5e1}
+    html.dark .opt.is-selected{background:rgba(99,102,241,.22);border-color:#818cf8;color:#e0e7ff}
+    html.dark .opt.is-correct{background:rgba(16,185,129,.16);border-color:#10b981;color:#a7f3d0}
+    html.dark .opt.is-correct:hover{background:rgba(16,185,129,.16)}
+    html.dark .opt.is-wrong{background:rgba(220,38,38,.16);border-color:#ef4444;color:#fecaca}
+    html.dark .opt.is-wrong:hover{background:rgba(220,38,38,.16)}
+    html.dark .opt.is-dim{background:#141922;color:#6b7280}
+    html.dark .feedback-box{background:#12352a;border-color:#065f46}
+    html.dark .feedback-box.wrong{background:#3a1a1a;border-color:#7f1d1d}
+    html.dark .feedback-title{color:#6ee7b7}
+    html.dark .feedback-box.wrong .feedback-title{color:#fca5a5}
+    html.dark .feedback-exp{color:#d1d5db}
+    html.dark .feedback-wrong-streak{color:#fca5a5}
+    html.dark .feedback-wrong-streak.done{color:#6ee7b7}
+    html.dark .view-ans-btn{background:#1c212c;border-color:#333b4a;color:#e5e7eb}
+    html.dark .back-top{background:#f9fafb;color:#111}
+    html.dark .sidebar .exam-bar{background:#2a2110;border-top-color:#92600a;color:#fcd34d}
+
 </style>
+<script>try{var _t=localStorage.getItem('ebc-theme');if(_t==='dark'||(!_t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}</script>
 </head>
 <body id="top"><div class="bg-mesh" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="shell">
     <aside class="sidebar">
     <header class="hero">
+      <button id="darkBtn" type="button" title="切換深色模式">🌙 深色</button>
       <h1 class="hero-title">EBC 114-115 全題庫刷題（300 題）</h1>
-      <p class="hero-sub">114-115 版題庫（重複題只留新版，2-08 已刪除）・點選選項立即判對錯，複選題選好後按「確認答案」・可打亂題目／選項順序</p>
+      <p class="hero-sub">114-115 版題庫（重複題只留新版，2-08 已刪除）・點選選項立即判對錯，複選題選好後按「確認答案」・可打亂題目／選項順序・鍵盤 1–4 作答、Enter 確認複選</p>
     </header>
     <div class="score-bar">
       <div class="score-row"><span id="scoreText">已答 0 / 300・答對 0</span><span><button class="mode-btn" id="modeBtn" type="button">切換背題模式</button> <button class="mode-btn" id="resetBtn" type="button">重新開始</button> <button class="mode-btn" id="wrongBtn" type="button">錯題本（0）</button></span></div>
       <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="trend-box"><svg id="trendSvg" viewBox="0 0 260 36" preserveAspectRatio="none" aria-hidden="true"></svg><div class="trend-cap" id="trendCap">答題後顯示正確率趨勢</div></div>
     </div>
     <div class="tool-bar">
       <input class="search-input" id="searchInput" type="search" placeholder="🔍 搜尋題目關鍵字（題幹／選項）">
@@ -441,10 +567,12 @@
       <button class="mode-btn" id="shuffleQBtn" type="button" title="開啟後題目順序打亂，關閉恢復原順序">🔀 打亂題目：關</button>
       <button class="mode-btn" id="shuffleOptBtn" type="button" title="開啟後每題選項順序打亂，答案與詳解自動對應">🔀 打亂選項：關</button>
       <button class="mode-btn" id="examBtn" type="button">🎯 隨機模考 50 題</button>
+      <button class="mode-btn" id="sprintBtn" type="button" title="錯題一題一題限時衝刺，每題 45 秒">⚡ 衝刺錯題</button>
       <button class="mode-btn" id="redoWrongBtn" type="button" style="display:none">↻ 重刷錯題</button>
     </div>
     <div class="exam-bar" id="examBar"><span id="examInfo">模考進行中</span><span id="examTimer">00:00</span><button class="mode-btn" id="submitExamBtn" type="button">交卷</button><button class="mode-btn" id="exitExamBtn" type="button">結束模考</button></div>
 
+    <div class="sprint-bar" id="sprintBar"><span id="sprintInfo"></span><span id="sprintTimer"></span><button class="mode-btn" id="exitSprintBtn" type="button">結束衝刺</button></div>
     <nav class="nav-card">
       <a class="nav-link" href="#sec-1">第一類 網路基礎建設 (1-01–1-60)</a>
       <a class="nav-link" href="#sec-2">第二類 電子商務概論 (2-01–2-121，無 2-08)</a>
@@ -4425,11 +4553,11 @@
   function applyFilter(){
     var q=filter.query.trim().toLowerCase(), shown=0;
     cards.forEach(function(c,i){
-      var ok=(i+1>=filter.from&&i+1<=filter.to)
+      var ok=filter.sprintId?(c.id===filter.sprintId):((i+1>=filter.from&&i+1<=filter.to)
         &&(!filter.wrongOnly||c.dataset.wrong==='1')
         &&(!filter.multiOnly||c.dataset.multi==='1')
         &&(!filter.exam||filter.exam.indexOf(c.id)>-1)
-        &&(!q||c.textContent.toLowerCase().indexOf(q)>-1);
+        &&(!q||c.textContent.toLowerCase().indexOf(q)>-1));
       c.style.display=ok?'':'none'; if(ok)shown++;
     });
     var plain=(filter.from===1&&filter.to===total&&!filter.wrongOnly&&!filter.multiOnly&&!filter.exam&&!q&&!(typeof shuffle!=='undefined'&&shuffle.q));
@@ -4437,7 +4565,7 @@
     redoBtn.style.display=filter.wrongOnly?'':'none';
     return shown;
   }
-  function update(){scoreText.textContent='已答 '+answered+' / '+total+'・答對 '+correct+(answered?'（正確率 '+Math.round(correct/answered*100)+'%）':'');fill.style.width=(answered/total*100)+'%';}
+  function update(){scoreText.textContent='已答 '+answered+' / '+total+'・答對 '+correct+(answered?'（正確率 '+Math.round(correct/answered*100)+'%）':'');fill.style.width=(answered/total*100)+'%';if(typeof renderTrend==='function')renderTrend();}
   // 錯題本：連續答對 3 次才移出，答錯歸零
   var WRONG_TARGET=3, wrongStreak={};
   try{wrongStreak=JSON.parse(localStorage.getItem('ebc-wrong-streak')||'{}')||{};}catch(e){wrongStreak={};}
@@ -4525,12 +4653,13 @@
     }
     if(ok&&!restoring){card.classList.remove('just-correct');void card.offsetWidth;card.classList.add('just-correct');setTimeout(function(){card.classList.remove('just-correct');},650);}
     progress[card.id]={picked:picked.map(function(k){var o=card.querySelector('.opt[data-key="'+k+'"]');return o?o._origKey:k;}),ok:ok};
-    if(!restoring){saveProgress(); saveWrong(); try{localStorage.setItem('ebc-last-pos',JSON.stringify({id:card.id,ts:Date.now()}));}catch(e){} if(filter.wrongOnly)applyFilter();}
+    if(!restoring){recordAttempt(card,ok);saveProgress(); saveWrong(); try{localStorage.setItem('ebc-last-pos',JSON.stringify({id:card.id,ts:Date.now()}));}catch(e){} if(filter.wrongOnly)applyFilter();}
     update();
   }
   function resetCard(card){
     if(card.dataset.done){answered--; if(card.dataset.ok==='1')correct--;}
     delete card.dataset.done; delete card.dataset.ok; delete progress[card.id];
+    if(typeof times!=='undefined'&&times&&!preserveTimes){delete times[card.id];saveTimes();updateTimeBadge(card);}
     if(card.dataset.wrong!=='1')delete card.dataset.wrongDone;
     updateWrongBadge(card);
     card.querySelectorAll('.opt').forEach(function(o){
@@ -4583,7 +4712,7 @@
     // 先記下已答狀態，重置後套新順序再還原判分（錯題本/進度不變）
     var doneCards=cards.filter(function(c){return c.dataset.done;}).map(function(c){
       return {card:c,pickedOrig:(progress[c.id]&&progress[c.id].picked)||[],wrongDone:c.dataset.wrongDone==='1'};});
-    doneCards.forEach(function(d){resetCard(d.card);});
+    preserveTimes=true; doneCards.forEach(function(d){resetCard(d.card);}); preserveTimes=false;
     cards.forEach(function(card){
       var order=(shuffle.opt&&shuffle.optOrder&&shuffle.optOrder[card.id])||['A','B','C','D'];
       applyOptOrder(card,order);
@@ -4721,6 +4850,7 @@
   function fmt(sec){var m=Math.floor(sec/60),s=sec%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
   function stopTimer(){if(examInt){clearInterval(examInt);examInt=null;}}
   examBtn.addEventListener('click',function(){
+    if(typeof endSprint==='function')endSprint(true);
     filter.from=1; filter.to=total; filter.wrongOnly=false; filter.multiOnly=false; filter.query='';
     searchInput.value=''; multiBtn.classList.remove('on'); multiBtn.textContent='只看複選題'; saveWrong();
     var _ranges=document.querySelectorAll('.range-link'); if(_ranges.length)setActiveLink('.range-link',_ranges[_ranges.length-1]);
@@ -4780,7 +4910,7 @@
   });
   // 重新開始：清進度（錯題本保留）
   document.getElementById('resetBtn').addEventListener('click',function(){
-    try{localStorage.removeItem('ebc-progress');localStorage.removeItem('ebc-last-pos');}catch(e){}
+    try{localStorage.removeItem('ebc-progress');localStorage.removeItem('ebc-last-pos');localStorage.removeItem('ebc-trend');localStorage.removeItem('ebc-times');}catch(e){}
     location.reload();
   });
   if('IntersectionObserver' in window){
@@ -4805,6 +4935,174 @@
       setTimeout(function(){target.classList.remove('resume-highlight');},2400);
     },380);
   })();
+
+  // ===== Features 2026-12-26: keyboard 1-4 / per-question timer / trend / sprint / dark =====
+  var preserveTimes=false;
+  var times={}; try{times=JSON.parse(localStorage.getItem('ebc-times')||'{}')||{};}catch(e){times={};}
+  function saveTimes(){try{localStorage.setItem('ebc-times',JSON.stringify(times));}catch(e){}}
+  var trend=[]; try{trend=JSON.parse(localStorage.getItem('ebc-trend')||'[]')||[];}catch(e){trend=[];}
+  function saveTrend(){try{localStorage.setItem('ebc-trend',JSON.stringify(trend.slice(-500)));}catch(e){}}
+  function fmtTime(sec){sec=Math.max(0,Math.round(sec));var m=Math.floor(sec/60),x=sec%60;return m+':'+(x<10?'0':'')+x;}
+  cards.forEach(function(card){
+    var b=document.createElement('span'); b.className='badge-time'; b.style.display='none';
+    card.querySelector('.q-meta').appendChild(b); card._timeBadge=b; updateTimeBadge(card);
+  });
+  function updateTimeBadge(card){
+    var b=card._timeBadge; if(!b)return;
+    var t=times[card.id]||0;
+    if(card.dataset.done){ if(t>0){b.textContent='⏱ 用時 '+fmtTime(t);b.style.display='';} else b.style.display='none'; }
+    else if(t>=1){ b.textContent='⏱ '+fmtTime(t); b.style.display=''; }
+    else b.style.display='none';
+  }
+  function renderTrend(){
+    var svg=document.getElementById('trendSvg'), cap=document.getElementById('trendCap');
+    if(!svg||!cap||typeof trend==='undefined'||!trend||typeof times==='undefined'||!times)return;
+    var doneTimes=cards.filter(function(c){return c.dataset.done&&(times[c.id]||0)>0;}).map(function(c){return times[c.id];});
+    var avg=doneTimes.length?Math.round(doneTimes.reduce(function(a,b){return a+b;},0)/doneTimes.length):0;
+    if(!trend.length){ svg.innerHTML=''; cap.textContent='答題後顯示正確率趨勢'+(avg?'・平均 '+avg+' 秒/題':''); return; }
+    var pts=trend.slice(-40), W=260,H=36,pad=3, coords=[];
+    pts.forEach(function(_,i){
+      var win=trend.slice(Math.max(0,trend.length-40+i-9),trend.length-40+i+1);
+      if(trend.length<40)win=trend.slice(Math.max(0,i-9),i+1);
+      var acc=win.reduce(function(a,b){return a+b;},0)/win.length;
+      var x=pts.length===1?W/2:pad+i*(W-2*pad)/(pts.length-1);
+      coords.push(x.toFixed(1)+','+(H-pad-acc*(H-2*pad)).toFixed(1));
+    });
+    svg.innerHTML='<polyline points="'+coords.join(' ')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    function rate(a){return a.length?Math.round(a.reduce(function(x,y){return x+y;},0)/a.length*100):0;}
+    var last10=rate(trend.slice(-10)), prev10=rate(trend.slice(-20,-10));
+    var arrow=trend.length>=20?(last10>prev10?' ↑':(last10<prev10?' ↓':' →')):'';
+    cap.textContent='近10題正確率 '+last10+'%'+arrow+'・全部 '+rate(trend)+'%（'+trend.length+' 次）'+(avg?'・平均 '+avg+' 秒/題':'');
+  }
+  // 目前題目：畫面中最接近頂部的可見題（鍵盤作答 + 計時共用）
+  var currentCard=null;
+  function pickCurrent(){
+    if(filter.sprintId){var sc=document.getElementById(filter.sprintId);if(sc)return sc;}
+    var best=null;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i]; if(c.style.display==='none')continue;
+      var r=c.getBoundingClientRect();
+      if(r.bottom>140&&r.top<=170)best=c;
+      else if(r.top>170){ if(!best)best=c; break; }
+    }
+    return best||firstVisibleCard();
+  }
+  function refreshCurrent(){
+    var c=pickCurrent();
+    if(c!==currentCard){
+      if(currentCard)currentCard.classList.remove('kb-current');
+      currentCard=c;
+      if(currentCard)currentCard.classList.add('kb-current');
+    }
+    return currentCard;
+  }
+  var lastTick=Date.now();
+  setInterval(function(){
+    var now=Date.now(), delta=(now-lastTick)/1000; lastTick=now;
+    refreshCurrent();
+    if(currentCard&&!currentCard.dataset.done&&document.visibilityState==='visible'&&delta<3){
+      var t=Math.min(600,(times[currentCard.id]||0)+delta);
+      if(t!==(times[currentCard.id]||0)){times[currentCard.id]=t;updateTimeBadge(currentCard);}
+    }
+  },500);
+  window.addEventListener('scroll',function(){refreshCurrent();},{passive:true});
+  refreshCurrent(); renderTrend();
+  function recordAttempt(card,ok){
+    trend.push(ok?1:0); if(trend.length>500)trend=trend.slice(-500); saveTrend();
+    saveTimes(); updateTimeBadge(card); renderTrend();
+    if(sprint.active&&card.id===filter.sprintId){
+      if(ok)sprint.right++;
+      setTimeout(nextSprint,900);
+    }
+  }
+  function scrollNextUnanswered(fromCard){
+    var seen=false;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i];
+      if(c===fromCard){seen=true;continue;}
+      if(seen&&c.style.display!=='none'&&!c.dataset.done){scrollToQuestion(c,72);return;}
+    }
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var t=e.target, tag=t&&t.tagName;
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;
+    var card=refreshCurrent(); if(!card)return;
+    if(e.key>='1'&&e.key<='4'){
+      var opt=card.querySelectorAll('.opt')[+e.key-1]; if(!opt)return;
+      e.preventDefault(); opt.click();
+      if(card.dataset.multi!=='1'&&card.dataset.done)setTimeout(function(){scrollNextUnanswered(card);},450);
+    }else if(e.key==='Enter'){
+      if(card.dataset.multi==='1'&&!card.dataset.done){
+        var btn=card.querySelector('.confirm-btn');
+        if(btn&&btn.classList.contains('show')){e.preventDefault();btn.click();
+          setTimeout(function(){scrollNextUnanswered(card);},450);}
+      }else if(card.dataset.done){e.preventDefault();scrollNextUnanswered(card);}
+    }
+  });
+  // 衝刺錯題：一題一題、每題 45 秒倒數
+  var sprint={active:false,ids:[],idx:0,right:0,deadline:0,int:null};
+  var sprintBtn=document.getElementById('sprintBtn'), sprintBar=document.getElementById('sprintBar');
+  var sprintInfo=document.getElementById('sprintInfo'), sprintTimer=document.getElementById('sprintTimer');
+  function sprintTick(){
+    var left=Math.max(0,Math.ceil((sprint.deadline-Date.now())/1000));
+    sprintTimer.textContent='⏱ '+fmt(left);
+    if(left<=0)finishSprint('⏰ 時間到！');
+  }
+  function showSprintCard(){
+    filter.sprintId=sprint.ids[sprint.idx];
+    sprintInfo.textContent='⚡ 衝刺錯題 '+(sprint.idx+1)+' / '+sprint.ids.length;
+    applyFilter(); refreshCurrent();
+    var c=document.getElementById(filter.sprintId);
+    if(c){c.classList.add('in');scrollToQuestion(c,72);}
+  }
+  function nextSprint(){
+    if(!sprint.active)return;
+    sprint.idx++;
+    if(sprint.idx>=sprint.ids.length)finishSprint('🏁 衝刺完成！');
+    else showSprintCard();
+  }
+  function finishSprint(msg){
+    if(!sprint.active)return;
+    clearInterval(sprint.int); sprint.int=null; sprint.active=false; filter.sprintId=null;
+    var doneN=sprint.ids.filter(function(id){return document.getElementById(id).dataset.done;}).length;
+    sprintInfo.textContent=msg+' 答對 '+sprint.right+' / '+sprint.ids.length+'・已答 '+doneN+' 題';
+    sprintTimer.textContent='';
+    sprintBtn.textContent='⚡ 衝刺錯題';
+    applyFilter(); refreshCurrent();
+  }
+  function endSprint(silent){
+    if(!sprint.active)return;
+    clearInterval(sprint.int); sprint.int=null; sprint.active=false; filter.sprintId=null;
+    sprintBar.classList.remove('show'); sprintBtn.textContent='⚡ 衝刺錯題';
+    if(!silent)applyFilter();
+    refreshCurrent();
+  }
+  function startSprint(){
+    var ids=wrongIds();
+    if(!ids.length){alert('錯題本是空的 🎉');return;}
+    stopTimer(); examBar.classList.remove('show'); filter.exam=null;
+    filter.from=1; filter.to=total; filter.multiOnly=false; filter.query=''; filter.wrongOnly=true;
+    searchInput.value=''; multiBtn.classList.remove('on'); multiBtn.textContent='只看複選題';
+    sprint.ids=shuffledArr(ids); sprint.idx=0; sprint.right=0; sprint.active=true;
+    sprint.deadline=Date.now()+ids.length*45000;
+    ids.forEach(function(id){resetCard(document.getElementById(id));});
+    saveProgress(); saveWrong(); update();
+    sprintBar.classList.add('show'); sprintBtn.textContent='⏹ 結束衝刺';
+    showSprintCard(); sprintTick();
+    clearInterval(sprint.int); sprint.int=setInterval(sprintTick,500);
+  }
+  sprintBtn.addEventListener('click',function(){ if(sprint.active)endSprint(false); else startSprint(); });
+  document.getElementById('exitSprintBtn').addEventListener('click',function(){endSprint(false);});
+  // 深色模式
+  var darkBtn=document.getElementById('darkBtn');
+  function refreshDarkBtn(){darkBtn.textContent=document.documentElement.classList.contains('dark')?'☀️ 淺色':'🌙 深色';}
+  darkBtn.addEventListener('click',function(){
+    var on=document.documentElement.classList.toggle('dark');
+    try{localStorage.setItem('ebc-theme',on?'dark':'light');}catch(e){}
+    refreshDarkBtn();
+  });
+  refreshDarkBtn();
 })();
 </script>
 

@@ -544,6 +544,30 @@
     html.dark .back-top{background:#f9fafb;color:#111}
     html.dark .sidebar .exam-bar{background:#2a2110;border-top-color:#92600a;color:#fcd34d}
 
+
+    /* ===== Sidebar fix 2026-12-26: no wrap squeeze ===== */
+    .sidebar{padding:24px 20px 12px}
+    .sidebar .hero{padding-bottom:18px}
+    .sidebar .hero::before{margin-bottom:10px}
+    .sidebar .hero-title{font-size:25px;line-height:1.25;padding-right:78px;letter-spacing:-.02em;white-space:nowrap}
+    .sidebar .hero-title span{display:block;font-size:21px;margin-top:2px}
+    .sidebar .hero-sub{font-size:12.5px;line-height:1.7;margin-top:10px}
+    .sidebar .score-bar,.sidebar .tool-bar,.sidebar .nav-card{padding:16px 0}
+    .sidebar #scoreText{font-size:16.5px;line-height:1.45;white-space:nowrap}
+    .sidebar .score-row>span:last-child{grid-template-columns:1fr 1fr;gap:8px}
+    .sidebar #wrongBtn{grid-column:1/-1}
+    .sidebar .mode-btn{font-size:13px;padding:10px 8px;min-height:40px;white-space:nowrap}
+    .trend-box{margin-top:10px}.trend-box svg{height:28px}
+    .sidebar .tool-bar{grid-template-columns:1fr 1fr;gap:8px}
+    .sidebar .search-input{min-width:0;min-height:42px;padding:10px 14px;font-size:13.5px}
+    .sidebar .search-input::placeholder{color:#9ca3af}
+    .sidebar #shuffleOptBtn{grid-column:1/-1}
+    .sidebar #examBtn,.sidebar #sprintBtn{padding:12px 8px}
+    html.dark .sidebar{background:#12151d;border-color:#232936}
+    html.dark .sidebar .hero,html.dark .sidebar .score-bar,html.dark .sidebar .tool-bar,html.dark .sidebar .nav-card{background:#12151d}
+    html.dark .sidebar .mode-btn{background:#171b25;border-color:#2a3140}
+    html.dark .sidebar .search-input{background:#171b25}
+    @media (max-width:899px){.sidebar{padding:22px 18px 10px}.sidebar .hero-title{font-size:24px}.sidebar .hero-title span{font-size:20px}}
 </style>
 <script>try{var _t=localStorage.getItem('ebc-theme');if(_t==='dark'||(!_t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}</script>
 </head>
@@ -552,8 +576,8 @@
     <aside class="sidebar">
     <header class="hero">
       <button id="darkBtn" type="button" title="切換深色模式">🌙 深色</button>
-      <h1 class="hero-title">EBC 114-115 全題庫刷題（300 題）</h1>
-      <p class="hero-sub">114-115 版題庫（重複題只留新版，2-08 已刪除）・點選選項立即判對錯，複選題選好後按「確認答案」・可打亂題目／選項順序・鍵盤 1–4 作答、Enter 確認複選</p>
+      <h1 class="hero-title">EBC 114-115<span>全題庫刷題・300 題</span></h1>
+      <p class="hero-sub">點選立即判對錯・複選按 Enter 確認<br>鍵盤 1–4 作答・可打亂題目／選項</p>
     </header>
     <div class="score-bar">
       <div class="score-row"><span id="scoreText">已答 0 / 300・答對 0</span><span><button class="mode-btn" id="modeBtn" type="button">切換背題模式</button> <button class="mode-btn" id="resetBtn" type="button">重新開始</button> <button class="mode-btn" id="wrongBtn" type="button">錯題本（0）</button></span></div>
@@ -561,7 +585,7 @@
       <div class="trend-box"><svg id="trendSvg" viewBox="0 0 260 36" preserveAspectRatio="none" aria-hidden="true"></svg><div class="trend-cap" id="trendCap">答題後顯示正確率趨勢</div></div>
     </div>
     <div class="tool-bar">
-      <input class="search-input" id="searchInput" type="search" placeholder="🔍 搜尋題目關鍵字（題幹／選項）">
+      <input class="search-input" id="searchInput" type="search" placeholder="搜尋題目關鍵字">
       <button class="mode-btn" id="multiBtn" type="button">只看複選題</button>
       <button class="mode-btn" id="shuffleQBtn" type="button" title="開啟後題目順序打亂，關閉恢復原順序">🔀 打亂題目：關</button>
       <button class="mode-btn" id="shuffleOptBtn" type="button" title="開啟後每題選項順序打亂，答案與詳解自動對應">🔀 打亂選項：關</button>

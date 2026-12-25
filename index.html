@@ -243,6 +243,10 @@
     .badge-ver{background:#dbeafe;color:#1e40af;font-size:12px;font-weight:800;padding:3px 9px;border-radius:7px}
     .badge-ver.old{background:#fef3c7;color:#92400e}
     .badge-multi{background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;padding:3px 9px;border-radius:7px}
+    .badge-wrong-streak{background:#fef2f2;color:#991b1b;border:1px solid #fca5a5;font-size:12px;font-weight:800;padding:3px 9px;border-radius:7px}
+    .badge-wrong-streak.done{background:var(--ok-bg);color:#065f46;border-color:#6ee7b7}
+    .feedback-wrong-streak{font-size:13px;font-weight:800;color:#991b1b;margin-top:6px}
+    .feedback-wrong-streak.done{color:#065f46}
     body.show-answers .feedback-box{display:block}
     @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}body.js-anim .card{opacity:1;transform:none}}
 
@@ -4352,11 +4356,52 @@
     return shown;
   }
   function update(){scoreText.textContent='已答 '+answered+' / '+total+'・答對 '+correct+(answered?'（正確率 '+Math.round(correct/answered*100)+'%）':'');fill.style.width=(answered/total*100)+'%';}
-  // 錯題本
+  // 錯題本：連續答對 3 次才移出，答錯歸零
+  var WRONG_TARGET=3, wrongStreak={};
+  try{wrongStreak=JSON.parse(localStorage.getItem('ebc-wrong-streak')||'{}')||{};}catch(e){wrongStreak={};}
+  cards.forEach(function(card){
+    var badge=document.createElement('span');
+    badge.className='badge-wrong-streak'; badge.style.display='none';
+    card.querySelector('.q-meta').appendChild(badge);
+    var note=document.createElement('div');
+    note.className='feedback-wrong-streak'; note.style.display='none';
+    card.querySelector('.feedback-box').appendChild(note);
+  });
   function wrongIds(){return cards.filter(function(c){return c.dataset.wrong==='1';}).map(function(c){return c.id;});}
-  function saveWrong(){try{localStorage.setItem('ebc-wrong',JSON.stringify(wrongIds()));}catch(e){}
+  function streakOf(card){
+    var n=parseInt(wrongStreak[card.id],10);
+    return isNaN(n)?0:Math.max(0,Math.min(WRONG_TARGET-1,n));
+  }
+  function updateWrongBadge(card){
+    var badge=card.querySelector('.badge-wrong-streak');
+    var note=card.querySelector('.feedback-wrong-streak');
+    if(card.dataset.wrong==='1'){
+      var text='錯題本連對 '+streakOf(card)+'/'+WRONG_TARGET;
+      badge.textContent='📕 '+text; badge.classList.remove('done'); badge.style.display='';
+      note.textContent=text+'（連續答對 '+WRONG_TARGET+' 次移出，答錯歸零）';
+      note.classList.remove('done'); note.style.display='';
+    }else if(card.dataset.wrongDone==='1'){
+      badge.textContent='🎉 錯題本已移出 '+WRONG_TARGET+'/'+WRONG_TARGET;
+      badge.classList.add('done'); badge.style.display='';
+      note.textContent='錯題本連對 '+WRONG_TARGET+'/'+WRONG_TARGET+'，已移出錯題本 🎉';
+      note.classList.add('done'); note.style.display='';
+    }else{
+      badge.style.display='none'; note.style.display='none';
+    }
+  }
+  function saveWrong(){
+    // 只保留仍在錯題本的連對進度，舊版 ebc-wrong 陣列格式不變
+    var keep={};
+    wrongIds().forEach(function(id){keep[id]=streakOf(document.getElementById(id));});
+    wrongStreak=keep;
+    try{
+      localStorage.setItem('ebc-wrong',JSON.stringify(wrongIds()));
+      localStorage.setItem('ebc-wrong-streak',JSON.stringify(wrongStreak));
+    }catch(e){}
+    cards.forEach(updateWrongBadge);
     wrongBtn.textContent='錯題本（'+wrongIds().length+'）'+(filter.wrongOnly?'・顯示全部':'');
-    wrongBtn.classList.toggle('on',filter.wrongOnly);}
+    wrongBtn.classList.toggle('on',filter.wrongOnly);
+  }
   // 進度保存
   var progress={};
   try{progress=JSON.parse(localStorage.getItem('ebc-progress')||'{}');}catch(e){progress={};}
@@ -4379,8 +4424,23 @@
     fb.classList.toggle('wrong',!ok); fb.classList.add('show');
     var vb=card.querySelector('.view-ans-btn'); if(vb)vb.textContent='隱藏答案';
     var btn=card.querySelector('.confirm-btn'); if(btn)btn.classList.remove('show');
-    answered++; if(ok){correct++; if(card.dataset.wrong==='1'){delete card.dataset.wrong;}}
-    else card.dataset.wrong='1';
+    answered++; if(ok)correct++;
+    if(!restoring){
+      if(ok){
+        if(card.dataset.wrong==='1'){
+          var nextStreak=streakOf(card)+1;
+          if(nextStreak>=WRONG_TARGET){
+            delete card.dataset.wrong; delete wrongStreak[card.id];
+            card.dataset.wrongDone='1';
+          }else{
+            wrongStreak[card.id]=nextStreak; delete card.dataset.wrongDone;
+          }
+        }
+      }else{
+        card.dataset.wrong='1'; wrongStreak[card.id]=0; delete card.dataset.wrongDone;
+      }
+      updateWrongBadge(card);
+    }
     progress[card.id]={picked:picked.map(function(k){var o=card.querySelector('.opt[data-key="'+k+'"]');return o?o._origKey:k;}),ok:ok};
     if(!restoring){saveProgress(); saveWrong(); if(filter.wrongOnly)applyFilter();}
     update();
@@ -4388,6 +4448,8 @@
   function resetCard(card){
     if(card.dataset.done){answered--; if(card.dataset.ok==='1')correct--;}
     delete card.dataset.done; delete card.dataset.ok; delete progress[card.id];
+    if(card.dataset.wrong!=='1')delete card.dataset.wrongDone;
+    updateWrongBadge(card);
     card.querySelectorAll('.opt').forEach(function(o){
       o.classList.remove('locked','is-selected','is-correct','is-missed','is-wrong','is-dim');
       o.querySelectorAll('.opt-tag').forEach(function(t){t.remove();});
@@ -4437,7 +4499,7 @@
   function applyOptShuffle(){
     // 先記下已答狀態，重置後套新順序再還原判分（錯題本/進度不變）
     var doneCards=cards.filter(function(c){return c.dataset.done;}).map(function(c){
-      return {card:c,pickedOrig:(progress[c.id]&&progress[c.id].picked)||[]};});
+      return {card:c,pickedOrig:(progress[c.id]&&progress[c.id].picked)||[],wrongDone:c.dataset.wrongDone==='1'};});
     doneCards.forEach(function(d){resetCard(d.card);});
     cards.forEach(function(card){
       var order=(shuffle.opt&&shuffle.optOrder&&shuffle.optOrder[card.id])||['A','B','C','D'];
@@ -4449,6 +4511,8 @@
         d.card.querySelectorAll('.opt').forEach(function(o){if(o._origKey===ok)found=o.dataset.key;});
         return found;}).filter(Boolean);
       if(picked.length)judge(d.card,picked,true);
+      if(d.wrongDone&&d.card.dataset.wrong!=='1')d.card.dataset.wrongDone='1';
+      updateWrongBadge(d.card);
     });
     saveProgress(); saveWrong(); update();
   }
@@ -4506,10 +4570,11 @@
       if(picked.length)judge(card,picked);
     });
   });
+  // 先還原錯題本（applyOptShuffle 會 saveWrong，順序反了會把儲存清掉）
+  try{(JSON.parse(localStorage.getItem('ebc-wrong')||'[]')).forEach(function(id){var c=document.getElementById(id);if(c){c.dataset.wrong='1';wrongStreak[id]=streakOf(c);}});}catch(e){}
   // 還原打亂狀態（在還原進度前，進度存的是原始選項代號）
   applyQShuffle(); applyOptShuffle(); refreshShuffleBtns();
-  // 還原錯題本 + 進度
-  try{(JSON.parse(localStorage.getItem('ebc-wrong')||'[]')).forEach(function(id){var c=document.getElementById(id);if(c)c.dataset.wrong='1';});}catch(e){}
+  // 還原進度（judge restoring 不動錯題本連對進度）
   Object.keys(progress).forEach(function(id){
     var c=document.getElementById(id);
     if(c&&progress[id]&&progress[id].picked){
@@ -4524,7 +4589,7 @@
     filter.wrongOnly=!filter.wrongOnly; saveWrong(); applyFilter();
     transitionTo(firstVisibleCard(),firstVisibleCard(),12);
   });
-  // 錯題重刷：重置錯題（保留錯題標記，答對才移出）
+  // 錯題重刷：重置錯題（保留錯題標記與連對進度，連對 3 次才移出）
   redoBtn.addEventListener('click',function(){
     var wrong=cards.filter(function(c){return c.dataset.wrong==='1';});
     if(!wrong.length){alert('錯題本是空的 🎉');return;}

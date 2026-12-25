@@ -735,6 +735,81 @@
     @keyframes resumePulseBWDark{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}25%{box-shadow:0 0 0 5px rgba(255,255,255,.4)}55%{box-shadow:0 0 0 2px rgba(255,255,255,.2)}}
     html.dark .q-card.resume-highlight{border-color:#fff!important;animation:resumePulseBWDark 1.1s ease-in-out 2}
     html.dark .mode-btn:focus-visible,html.dark .nav-link:focus-visible,html.dark .opt:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+    /* ===== Sidebar relayout 2026-12-26: black/white minimal, title 2 lines, no squeeze ===== */
+    @media (min-width:900px){.shell{grid-template-columns:324px minmax(0,1fr);gap:22px}}
+    .sidebar{padding:28px 24px 16px;border-radius:20px;border:1px solid #e5e5e5;background:#fff;gap:0}
+    .sidebar .hero{padding:0 0 20px;position:relative}
+    .sidebar .hero::before{content:"EBC · 114–115";font-size:11px;letter-spacing:.24em;color:#999;margin:0 0 12px;font-weight:700}
+    .sidebar .hero-title{font-size:32px;line-height:1.12;font-weight:900;letter-spacing:-.02em;padding-right:72px;white-space:normal;color:#111}
+    .sidebar .hero-title span{display:block;font-size:17px;font-weight:700;letter-spacing:.04em;color:#666;margin-top:8px;white-space:nowrap}
+    .sidebar .hero-sub{font-size:12.5px;line-height:1.8;color:#888;margin-top:14px}
+    #darkBtn{top:0;right:0;padding:7px 13px;font-size:12px}
+    .sidebar .score-bar,.sidebar .tool-bar,.sidebar .nav-card{padding:20px 0;border-top:1px solid #eee;background:#fff}
+    .sidebar .score-bar::before{content:"進度";display:block;font-size:11px;font-weight:800;letter-spacing:.22em;color:#aaa;margin-bottom:10px}
+    .sidebar .tool-bar::before{content:"工具";grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.22em;color:#aaa}
+    .sidebar .nav-card:not(#rangeNav)::before{content:"分類";display:block;font-size:11px;font-weight:800;letter-spacing:.22em;color:#aaa;padding-bottom:6px}
+    .sidebar #scoreText{font-size:15.5px;font-weight:800;line-height:1.5;white-space:normal;color:#111;font-variant-numeric:tabular-nums}
+    .sidebar .score-row{gap:14px}
+    .sidebar .score-row>span:last-child{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .sidebar #wrongBtn{grid-column:1/-1}
+    .sidebar .mode-btn{min-height:42px;padding:10px 8px;font-size:13.5px;font-weight:700;white-space:nowrap;border-radius:999px;border:1px solid #ddd;background:#fff;color:#111}
+    .sidebar .progress{height:4px;margin-top:16px;background:#eee}
+    .trend-box{margin-top:12px}.trend-box svg{height:30px}.trend-cap{font-size:12px;line-height:1.6;color:#888}
+    .sidebar .tool-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .sidebar .search-input{grid-column:1/-1;min-height:44px;font-size:13.5px;border-radius:12px;padding:10px 14px;min-width:0}
+    .sidebar #shuffleOptBtn,.sidebar #examBtn,.sidebar #sprintBtn,.sidebar #redoWrongBtn{grid-column:1/-1}
+    .sidebar #examBtn{min-height:46px;font-size:14.5px;background:#111;color:#fff;border-color:#111}
+    .sidebar #sprintBtn{min-height:44px;border-color:#111}
+    .sidebar .nav-card{gap:0}
+    .sidebar .nav-card:not(#rangeNav) .nav-link{display:flex;align-items:baseline;gap:14px;padding:14px 2px;font-size:14.5px;font-weight:700;line-height:1.5;color:#111;border-bottom:1px solid #f0f0f0;background:#fff}
+    .sidebar .nav-card:not(#rangeNav) .nav-link::before{flex:0 0 24px;color:#bbb;font-size:12px}
+    .sidebar .nav-card:not(#rangeNav) .nav-link.is-active{box-shadow:inset 3px 0 0 #111;padding-left:12px}
+    .sidebar #rangeNav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .sidebar #rangeNav>span{grid-column:1/-1;font-size:11px!important;font-weight:800;letter-spacing:.22em;color:#aaa!important;margin-bottom:4px}
+    .sidebar .range-link{min-height:40px;display:grid;place-items:center;padding:8px 2px;font-size:13px;border-radius:999px;white-space:nowrap}
+    .sidebar .range-link:last-child{grid-column:1/-1}
+    html.dark .sidebar,html.dark .sidebar .hero,html.dark .sidebar .score-bar,html.dark .sidebar .tool-bar,html.dark .sidebar .nav-card{background:#0d0d0d}
+    html.dark .sidebar{border-color:#262626}
+    html.dark .sidebar .hero-title,html.dark .sidebar #scoreText{color:#fff}
+    html.dark .sidebar .hero-title span{color:#a3a3a3}
+    html.dark .sidebar .score-bar,html.dark .sidebar .tool-bar,html.dark .sidebar .nav-card{border-top-color:#262626}
+    html.dark .sidebar .nav-card:not(#rangeNav) .nav-link{background:#0d0d0d;color:#f5f5f5;border-bottom-color:#262626}
+    @media (max-width:899px){.sidebar{padding:24px 20px 12px}.sidebar .hero-title{font-size:30px}}
+
+    /* ===== Correct green / wrong red, rest black-white 2026-12-26 ===== */
+    .opt.is-correct,.opt.is-correct:hover{background:#ecfdf5;border-color:#16a34a;color:#14532d;box-shadow:inset 3px 0 0 #16a34a}
+    .opt.is-correct .opt-key{background:#16a34a;color:#fff}
+    .opt.is-correct .opt-tag{color:#15803d}
+    .opt.is-wrong,.opt.is-wrong:hover{background:#fef2f2;border-color:#dc2626;border-style:solid;color:#7f1d1d}
+    .opt.is-wrong .opt-key{background:#dc2626;color:#fff;border:none}
+    .opt.is-wrong .opt-tag{color:#dc2626}
+    .opt.is-missed{border-color:#16a34a;border-style:dashed;background:#f0fdf4}
+    .feedback-box{background:#ecfdf5;border:1px solid #16a34a;border-left:4px solid #16a34a}
+    .feedback-box .feedback-title{color:#15803d}
+    .feedback-box.wrong{background:#fef2f2;border-color:#dc2626;border-left:4px solid #dc2626}
+    .feedback-box.wrong .feedback-title{color:#dc2626}
+    .badge-wrong-streak{background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5}
+    .badge-wrong-streak.done{background:#16a34a;color:#fff;border-color:#16a34a}
+    .feedback-wrong-streak{color:#dc2626}
+    .feedback-wrong-streak.done{color:#15803d}
+    .q-card.just-correct{border-color:#16a34a!important;box-shadow:0 0 0 1px #16a34a}
+    html.dark .opt.is-correct,html.dark .opt.is-correct:hover{background:rgba(22,163,74,.16);border-color:#22c55e;color:#bbf7d0;box-shadow:inset 3px 0 0 #22c55e}
+    html.dark .opt.is-correct .opt-key{background:#22c55e;color:#052e16}
+    html.dark .opt.is-correct .opt-tag{color:#4ade80}
+    html.dark .opt.is-wrong,html.dark .opt.is-wrong:hover{background:rgba(220,38,38,.16);border-color:#ef4444;border-style:solid;color:#fecaca}
+    html.dark .opt.is-wrong .opt-key{background:#ef4444;color:#fff;border:none}
+    html.dark .opt.is-wrong .opt-tag{color:#f87171}
+    html.dark .opt.is-missed{border-color:#22c55e;background:rgba(22,163,74,.10)}
+    html.dark .feedback-box{background:rgba(22,163,74,.14);border-color:#22c55e;border-left:4px solid #22c55e}
+    html.dark .feedback-box .feedback-title{color:#4ade80}
+    html.dark .feedback-box.wrong{background:rgba(220,38,38,.14);border-color:#ef4444;border-left:4px solid #ef4444}
+    html.dark .feedback-box.wrong .feedback-title{color:#f87171}
+    html.dark .badge-wrong-streak{background:rgba(220,38,38,.16);color:#fca5a5;border-color:#7f1d1d}
+    html.dark .badge-wrong-streak.done{background:#22c55e;color:#052e16;border-color:#22c55e}
+    html.dark .feedback-wrong-streak{color:#f87171}
+    html.dark .feedback-wrong-streak.done{color:#4ade80}
+    html.dark .q-card.just-correct{border-color:#22c55e!important;box-shadow:0 0 0 1px #22c55e}
 </style>
 <script>try{var _t=localStorage.getItem('ebc-theme');if(_t==='dark'||(!_t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}</script>
 </head>
@@ -743,11 +818,11 @@
     <aside class="sidebar">
     <header class="hero">
       <button id="darkBtn" type="button" title="切換深色模式">深色</button>
-      <h1 class="hero-title">EBC 114-115<span>全題庫刷題・300 題</span></h1>
+      <h1 class="hero-title">EBC 全題庫刷題<span>114–115 ・ 300 題</span></h1>
       <p class="hero-sub">點選立即判對錯・複選按 Enter 確認<br>鍵盤 1–4 作答・可打亂題目／選項</p>
     </header>
     <div class="score-bar">
-      <div class="score-row"><span id="scoreText">已答 0 / 300・答對 0</span><span><button class="mode-btn" id="modeBtn" type="button">切換背題模式</button> <button class="mode-btn" id="resetBtn" type="button">重新開始</button> <button class="mode-btn" id="wrongBtn" type="button">錯題本（0）</button></span></div>
+      <div class="score-row"><span id="scoreText">已答 0 / 300・答對 0</span><span><button class="mode-btn" id="modeBtn" type="button">背題模式</button> <button class="mode-btn" id="resetBtn" type="button">重新開始</button> <button class="mode-btn" id="wrongBtn" type="button">錯題本（0）</button></span></div>
       <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
       <div class="trend-box"><svg id="trendSvg" viewBox="0 0 260 36" preserveAspectRatio="none" aria-hidden="true"></svg><div class="trend-cap" id="trendCap">答題後顯示正確率趨勢</div></div>
     </div>
@@ -764,10 +839,10 @@
 
     <div class="sprint-bar" id="sprintBar"><span id="sprintInfo"></span><span id="sprintTimer"></span><button class="mode-btn" id="exitSprintBtn" type="button">結束衝刺</button></div>
     <nav class="nav-card">
-      <a class="nav-link" href="#sec-1">第一類 網路基礎建設 (1-01–1-60)</a>
-      <a class="nav-link" href="#sec-2">第二類 電子商務概論 (2-01–2-121，無 2-08)</a>
-      <a class="nav-link" href="#sec-3">第三類 企業電子化概論 (3-01–3-120)</a>
-    </nav><nav class="nav-card" id="rangeNav"><span style="width:100%;font-weight:800;color:var(--pri-dark)">區塊練習（每 50 題）</span><a class="nav-link range-link" href="#" data-from="1" data-to="50">1–50</a><a class="nav-link range-link" href="#" data-from="51" data-to="100">51–100</a><a class="nav-link range-link" href="#" data-from="101" data-to="150">101–150</a><a class="nav-link range-link" href="#" data-from="151" data-to="200">151–200</a><a class="nav-link range-link" href="#" data-from="201" data-to="250">201–250</a><a class="nav-link range-link" href="#" data-from="251" data-to="300">251–300</a><a class="nav-link range-link" href="#" data-from="1" data-to="300">全部</a></nav>
+      <a class="nav-link" href="#sec-1">網路基礎建設 1-01–1-60</a>
+      <a class="nav-link" href="#sec-2">電子商務概論 2-01–2-121</a>
+      <a class="nav-link" href="#sec-3">企業電子化概論 3-01–3-120</a>
+    </nav><nav class="nav-card" id="rangeNav"><span style="width:100%;font-weight:800;color:var(--pri-dark)">區塊練習</span><a class="nav-link range-link" href="#" data-from="1" data-to="50">1–50</a><a class="nav-link range-link" href="#" data-from="51" data-to="100">51–100</a><a class="nav-link range-link" href="#" data-from="101" data-to="150">101–150</a><a class="nav-link range-link" href="#" data-from="151" data-to="200">151–200</a><a class="nav-link range-link" href="#" data-from="201" data-to="250">201–250</a><a class="nav-link range-link" href="#" data-from="251" data-to="300">251–300</a><a class="nav-link range-link" href="#" data-from="1" data-to="300">全部</a></nav>
     </aside>
     <main class="content">
     <div class="sec-banner" id="sec-1">第一類：網路基礎建設（共 60 題）</div>
@@ -5095,7 +5170,7 @@
         o.classList.toggle('is-dim',on&&!isAns);
       });
     });
-    modeBtn.textContent=on?'切換刷題模式':'切換背題模式';
+    modeBtn.textContent=on?'刷題模式':'背題模式';
     animateContent(firstVisibleCard());
   });
   // 重新開始：清進度（錯題本保留）

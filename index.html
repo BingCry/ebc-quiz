@@ -1057,20 +1057,61 @@
     .feedback-wrong-streak{color:#dc2626}
     .feedback-wrong-streak.done{color:#15803d}
     .q-card.just-correct{border-color:#16a34a!important;box-shadow:0 0 0 1px #16a34a}
+
+    /* ===== FX2 2026-12-26: card reveal / wrong shake / combo flame / exam result (no confetti) ===== */
+    body.js-anim .q-card:not(.in){opacity:0;transform:translateY(18px) scale(.995)}
+    body.js-anim .q-card.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+    @keyframes wrongShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+    .q-card.just-wrong{animation:wrongShake .45s ease;border-color:#dc2626!important;box-shadow:0 0 0 1px #dc2626,0 12px 30px rgba(220,38,38,.18)}
+    html.dark .q-card.just-wrong{border-color:#f87171!important;box-shadow:0 0 0 1px #f87171,0 12px 30px rgba(248,113,113,.18)}
+    .combo-flame{display:none;margin-top:10px;font-weight:900;font-size:14px;color:#ea580c}
+    .combo-flame.show{display:block;animation:flamePulse .8s ease-in-out infinite alternate;transform-origin:left center}
+    @keyframes flamePulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+    .exam-result{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);padding:20px}
+    .exam-result.show{display:flex}
+    .exam-result-card{background:#fff;color:#16202f;border-radius:22px;padding:32px 36px;text-align:center;max-width:380px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:resultIn .45s cubic-bezier(.22,1.4,.36,1)}
+    html.dark .exam-result-card{background:#16202f;color:#e8eef7}
+    @keyframes resultIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+    .exam-result-score{font-size:64px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+    .exam-result-bar{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin:18px 0}
+    html.dark .exam-result-bar{background:#2b3a50}
+    .exam-result-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#16a34a,#4ade80);transition:width 1s cubic-bezier(.22,1,.36,1)}
+    .exam-result-meta{opacity:.75;font-size:14px;line-height:1.7}
+    .exam-result-close{margin-top:20px;padding:11px 28px;border:0;border-radius:999px;background:#223149;color:#fff;font-weight:800;cursor:pointer}
+    html.dark .exam-result-close{background:#fff;color:#141a24}
+    @media (prefers-reduced-motion:reduce){.q-card.just-wrong,.combo-flame.show,.exam-result-card{animation:none}body.js-anim .q-card:not(.in){opacity:1;transform:none}.exam-result-fill{transition:none}}
+
+    /* ===== Top progress / focus mode / sidebar collapse 2026-12-26 ===== */
+    .top-progress{position:fixed;top:0;left:0;right:0;height:5px;z-index:90;background:rgba(127,127,127,.25)}
+    .top-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#16a34a,#4ade80);transition:width .4s ease}
+    .top-progress-label{position:fixed;top:10px;right:12px;z-index:90;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(22,32,47,.85);color:#fff;font-variant-numeric:tabular-nums}
+    body.sidebar-collapsed .sidebar{display:none}
+    @media (min-width:900px){body.sidebar-collapsed .shell{grid-template-columns:minmax(0,1fr);max-width:920px}}
+    .expand-btn{position:fixed;left:12px;top:12px;z-index:91;display:none;padding:9px 14px;border:0;border-radius:999px;background:#223149;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+    body.sidebar-collapsed .expand-btn{display:block}
+    .focus-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:90;display:none;align-items:center;gap:10px;padding:9px 12px;border-radius:999px;background:rgba(22,32,47,.92);color:#fff;box-shadow:0 14px 36px rgba(0,0,0,.3);font-weight:800;font-size:14px}
+    body.focus-mode .focus-nav{display:flex}
+    .focus-nav button{padding:8px 16px;border:0;border-radius:999px;background:#fff;color:#16202f;font-weight:800;cursor:pointer}
+    .focus-nav button:disabled{opacity:.4;cursor:default}
+    body.focus-mode .content{max-width:860px;margin:0 auto;width:100%}
+    body.focus-mode .q-card{font-size:1.05em}
+    @media (prefers-reduced-motion:reduce){.top-progress-fill{transition:none}}
 </style>
 <script>try{var _t=localStorage.getItem('ebc-theme');if(_t==='dark'||(!_t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}</script>
 </head>
 <body id="top"><div class="bg-mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="top-progress"><div class="top-progress-fill" id="topProgressFill"></div></div><div class="top-progress-label" id="topProgressLabel">已答 0 / 300</div><button class="expand-btn" id="expandBtn" type="button">☰ 展開左欄</button>
   <div class="shell">
     <aside class="sidebar">
     <header class="hero">
-      <button id="darkBtn" type="button" title="切換深色模式">深色</button>
+      <button id="collapseBtn" type="button" title="收合左欄">收合</button> <button id="darkBtn" type="button" title="切換深色模式">深色</button>
       <h1 class="hero-title">EBC 全題庫刷題<span>114–115 ・ 300 題</span></h1>
       <p class="hero-sub">點選立即判對錯・複選按 Enter 確認<br>鍵盤 1–4 作答・可打亂題目／選項</p>
     </header>
     <div class="score-bar">
       <div class="score-row"><span id="scoreText">已答 0 / 300・答對 0</span><span><button class="mode-btn" id="modeBtn" type="button">背題模式</button> <button class="mode-btn" id="resetBtn" type="button">重新開始</button> <button class="mode-btn" id="wrongBtn" type="button">錯題本（0）</button></span></div>
       <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="combo-flame" id="comboFlame" aria-live="polite"></div>
       <div class="trend-box"><svg id="trendSvg" viewBox="0 0 260 36" preserveAspectRatio="none" aria-hidden="true"></svg><div class="trend-cap" id="trendCap">答題後顯示正確率趨勢</div></div>
     </div>
     <div class="tool-bar">
@@ -1080,6 +1121,7 @@
       <button class="mode-btn" id="shuffleOptBtn" type="button" title="開啟後每題選項順序打亂，答案與詳解自動對應">打亂選項：關</button>
       <button class="mode-btn" id="examBtn" type="button">隨機模考 50 題</button>
       <button class="mode-btn" id="sprintBtn" type="button" title="錯題一題一題限時衝刺，每題 45 秒">衝刺錯題</button>
+      <button class="mode-btn" id="focusBtn" type="button" title="一次只顯示一題，答完自動下一題">一題一畫面：關</button>
       <button class="mode-btn" id="redoWrongBtn" type="button" style="display:none">↻ 重刷錯題</button>
     </div>
     <div class="exam-bar" id="examBar"><span id="examInfo">模考進行中</span><span id="examTimer">00:00</span><button class="mode-btn" id="submitExamBtn" type="button">交卷</button><button class="mode-btn" id="exitExamBtn" type="button">結束模考</button></div>
@@ -4997,6 +5039,8 @@
       </article>
     </main>
   </div>
+  <div class="exam-result" id="examResult" role="dialog" aria-modal="true" aria-label="模考成績"><div class="exam-result-card"><div>模考成績</div><div class="exam-result-score"><span id="examResultScore">0</span><small style="font-size:22px"> 分</small></div><div class="exam-result-bar"><div class="exam-result-fill" id="examResultFill"></div></div><div class="exam-result-meta" id="examResultMeta"></div><button class="exam-result-close" id="examResultClose" type="button">看錯題</button></div></div>
+  <div class="focus-nav" id="focusNav"><button id="focusPrev" type="button">← 上一題</button><span id="focusPos">1 / 1</span><button id="focusNext" type="button">下一題 →</button></div>
   <a class="back-top" href="#top">↑ 頂部</a>
 <script>
 (function(){
@@ -5064,20 +5108,31 @@
   })();
   function applyFilter(){
     var q=filter.query.trim().toLowerCase(), shown=0;
+    var _list=[];
     cards.forEach(function(c,i){
       var ok=filter.sprintId?(c.id===filter.sprintId):((i+1>=filter.from&&i+1<=filter.to)
         &&(!filter.wrongOnly||c.dataset.wrong==='1')
         &&(!filter.multiOnly||c.dataset.multi==='1')
         &&(!filter.exam||filter.exam.indexOf(c.id)>-1)
         &&(!q||c.textContent.toLowerCase().indexOf(q)>-1));
-      c.style.display=ok?'':'none'; if(ok)shown++;
+      if(ok)_list.push(c.id);
     });
+    filter._list=_list;
+    if(filter.focus&&!filter.sprintId){
+      if(_list.indexOf(filter.focusId)<0)filter.focusId=_list[0]||null;
+      _list=filter.focusId?[filter.focusId]:[];
+    }
+    cards.forEach(function(c){
+      var ok=_list.indexOf(c.id)>-1;
+      c.style.display=ok?'':'none'; if(ok){shown++;c.classList.add('in');}
+    });
+    if(typeof renderFocusNav==='function')renderFocusNav();
     var plain=(filter.from===1&&filter.to===total&&!filter.wrongOnly&&!filter.multiOnly&&!filter.exam&&!q&&!(typeof shuffle!=='undefined'&&shuffle.q));
     document.querySelectorAll('.sec-banner').forEach(function(b){b.style.display=plain?'':'none';});
     redoBtn.style.display=filter.wrongOnly?'':'none';
     return shown;
   }
-  function update(){scoreText.textContent='已答 '+answered+' / '+total+'・答對 '+correct+(answered?'（正確率 '+Math.round(correct/answered*100)+'%）':'');fill.style.width=(answered/total*100)+'%';if(typeof renderTrend==='function')renderTrend();}
+  function update(){scoreText.textContent='已答 '+answered+' / '+total+'・答對 '+correct+(answered?'（正確率 '+Math.round(correct/answered*100)+'%）':'');fill.style.width=(answered/total*100)+'%';var _tp=document.getElementById('topProgressFill');if(_tp)_tp.style.width=(answered/total*100)+'%';var _tl=document.getElementById('topProgressLabel');if(_tl)_tl.textContent='已答 '+answered+' / '+total;if(typeof renderTrend==='function')renderTrend();}
   // 錯題本：連續答對 3 次才移出，答錯歸零
   var WRONG_TARGET=3, wrongStreak={};
   try{wrongStreak=JSON.parse(localStorage.getItem('ebc-wrong-streak')||'{}')||{};}catch(e){wrongStreak={};}
@@ -5128,6 +5183,10 @@
   var progress={};
   try{progress=JSON.parse(localStorage.getItem('ebc-progress')||'{}');}catch(e){progress={};}
   function saveProgress(){try{localStorage.setItem('ebc-progress',JSON.stringify(progress));}catch(e){}}
+  var combo=0;
+  function renderCombo(){var el=document.getElementById('comboFlame');if(!el)return;
+    if(combo>=3){el.textContent='🔥 連對 '+combo+' 題'+(combo>=10?'，太猛了！':combo>=5?'，手感火熱！':'');el.classList.add('show');}
+    else{el.classList.remove('show');el.textContent='';}}
   function judge(card,picked,restoring){
     if(card.dataset.done)return; card.dataset.done='1';
     var ans=card.dataset.answer.split(''), ok=picked.length===ans.length&&picked.every(function(k){return ans.indexOf(k)>-1;});
@@ -5163,9 +5222,14 @@
       }
       updateWrongBadge(card);
     }
-    if(ok&&!restoring){card.classList.remove('just-correct');void card.offsetWidth;card.classList.add('just-correct');setTimeout(function(){card.classList.remove('just-correct');},650);}
+    if(!restoring){
+      combo=ok?combo+1:0; renderCombo();
+      card.classList.remove(ok?'just-correct':'just-wrong');void card.offsetWidth;
+      card.classList.add(ok?'just-correct':'just-wrong');
+      setTimeout(function(){card.classList.remove('just-correct','just-wrong');},650);
+    }
     progress[card.id]={picked:picked.map(function(k){var o=card.querySelector('.opt[data-key="'+k+'"]');return o?o._origKey:k;}),ok:ok};
-    if(!restoring){recordAttempt(card,ok);saveProgress(); saveWrong(); try{localStorage.setItem('ebc-last-pos',JSON.stringify({id:card.id,ts:Date.now()}));}catch(e){} if(filter.wrongOnly)applyFilter();}
+    if(!restoring){recordAttempt(card,ok);saveProgress(); saveWrong(); try{localStorage.setItem('ebc-last-pos',JSON.stringify({id:card.id,ts:Date.now()}));}catch(e){} if(filter.wrongOnly)applyFilter(); if(filter.focus)setTimeout(function(){focusGo(1);},1100);}
     update();
   }
   function resetCard(card){
@@ -5388,8 +5452,23 @@
       if(c.dataset.done){done++; if(c.dataset.ok==='1')right++;}});
     examInfo.textContent='交卷！答對 '+right+' / 50（'+Math.round(right/50*100)+' 分）・已答 '+done+' 題・用時 '+used;
     examTimer.textContent=used;
+    showExamResult(right,done,used);
     window.scrollTo({top:0,behavior:'smooth'});
   });
+  function showExamResult(right,done,used){
+    var ov=document.getElementById('examResult'), sc=document.getElementById('examResultScore'),
+        fillEl=document.getElementById('examResultFill'), meta=document.getElementById('examResultMeta');
+    if(!ov)return;
+    var score=Math.round(right/50*100);
+    meta.textContent='答對 '+right+' / 50・已答 '+done+' 題・用時 '+used+(score>=90?'・接近滿分！':score>=70?'・及格了，錯題再刷一次':score>=50?'・差一點，衝刺錯題補起來':'・先看詳解再重刷錯題');
+    ov.classList.add('show'); fillEl.style.width='0';
+    requestAnimationFrame(function(){fillEl.style.width=score+'%';});
+    if(reduceMotion){sc.textContent=score;return;}
+    var t0=performance.now();
+    (function tick(t){var k=Math.min(1,(t-t0)/900);sc.textContent=Math.round(score*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick);})(t0);
+  }
+  document.getElementById('examResultClose').addEventListener('click',function(){document.getElementById('examResult').classList.remove('show');});
+  document.getElementById('examResult').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});
   document.getElementById('exitExamBtn').addEventListener('click',function(){
     stopTimer(); filter.exam=null; examBar.classList.remove('show'); applyFilter();
     transitionTo(contentEl.firstElementChild,null,12);
@@ -5426,7 +5505,7 @@
     location.reload();
   });
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -4% 0px'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px 8% 0px',threshold:.05});
     document.querySelectorAll('.card').forEach(function(c){io.observe(c);});
   }else{document.querySelectorAll('.card').forEach(function(c){c.classList.add('in');});}
   applyFilter();
@@ -5454,6 +5533,7 @@
   function saveTimes(){try{localStorage.setItem('ebc-times',JSON.stringify(times));}catch(e){}}
   var trend=[]; try{trend=JSON.parse(localStorage.getItem('ebc-trend')||'[]')||[];}catch(e){trend=[];}
   function saveTrend(){try{localStorage.setItem('ebc-trend',JSON.stringify(trend.slice(-500)));}catch(e){}}
+  combo=0; for(var _ci=trend.length-1;_ci>=0&&trend[_ci]===1;_ci--)combo++; renderCombo();
   function fmtTime(sec){sec=Math.max(0,Math.round(sec));var m=Math.floor(sec/60),x=sec%60;return m+':'+(x<10?'0':'')+x;}
   cards.forEach(function(card){
     var b=document.createElement('span'); b.className='badge-time'; b.style.display='none';
@@ -5606,6 +5686,54 @@
   }
   sprintBtn.addEventListener('click',function(){ if(sprint.active)endSprint(false); else startSprint(); });
   document.getElementById('exitSprintBtn').addEventListener('click',function(){endSprint(false);});
+  // 一題一畫面 + 左欄收合
+  var focusBtn=document.getElementById('focusBtn');
+  function renderFocusNav(){
+    var pos=document.getElementById('focusPos'); if(!pos)return;
+    var list=filter._list||[], idx=list.indexOf(filter.focusId);
+    pos.textContent=(idx+1)+' / '+list.length;
+    document.getElementById('focusPrev').disabled=idx<=0;
+    document.getElementById('focusNext').disabled=idx<0||idx>=list.length-1;
+  }
+  function focusGo(delta){
+    var list=filter._list||[], idx=list.indexOf(filter.focusId)+delta;
+    if(idx<0||idx>=list.length)return;
+    filter.focusId=list[idx]; applyFilter(); refreshCurrent();
+    var c=document.getElementById(filter.focusId);
+    if(c){c.classList.add('in');scrollToQuestion(c,72);}
+  }
+  function setFocus(on){
+    filter.focus=on;
+    document.body.classList.toggle('focus-mode',on);
+    focusBtn.textContent='一題一畫面：'+(on?'開':'關');
+    focusBtn.classList.toggle('on',on);
+    try{localStorage.setItem('ebc-focus',on?'1':'0');}catch(e){}
+    if(on){
+      var cur=refreshCurrent();
+      filter.focusId=(cur&&cur.style.display!=='none')?cur.id:null;
+      applyFilter();
+      var c=document.getElementById(filter.focusId);
+      if(c){c.classList.add('in');scrollToQuestion(c,72);}
+    }else{applyFilter();var c2=document.getElementById(filter.focusId);if(c2)scrollToQuestion(c2,72);}
+  }
+  focusBtn.addEventListener('click',function(){setFocus(!filter.focus);});
+  document.getElementById('focusPrev').addEventListener('click',function(){focusGo(-1);});
+  document.getElementById('focusNext').addEventListener('click',function(){focusGo(1);});
+  document.addEventListener('keydown',function(e){
+    if(!filter.focus)return;
+    var t=e.target,tag=t&&t.tagName;
+    if(tag==='INPUT'||tag==='TEXTAREA')return;
+    if(e.key==='ArrowLeft')focusGo(-1);
+    else if(e.key==='ArrowRight')focusGo(1);
+  });
+  try{if(localStorage.getItem('ebc-focus')==='1')setFocus(true);}catch(e){}
+  function setSidebarCollapsed(on){
+    document.body.classList.toggle('sidebar-collapsed',on);
+    try{localStorage.setItem('ebc-sidebar',on?'1':'0');}catch(e){}
+  }
+  document.getElementById('collapseBtn').addEventListener('click',function(){setSidebarCollapsed(true);});
+  document.getElementById('expandBtn').addEventListener('click',function(){setSidebarCollapsed(false);});
+  try{if(localStorage.getItem('ebc-sidebar')==='1')setSidebarCollapsed(true);}catch(e){}
   // 深色模式
   var darkBtn=document.getElementById('darkBtn');
   function refreshDarkBtn(){darkBtn.textContent=document.documentElement.classList.contains('dark')?'淺色':'深色';}

@@ -1130,12 +1130,42 @@
     #collapseBtn:active,.expand-btn:active{transform:scale(.96)}
     body.sidebar-noanim .shell,body.sidebar-noanim .sidebar,body.sidebar-noanim .expand-btn{transition:none!important}
     @media (prefers-reduced-motion:reduce){.shell,.sidebar,.expand-btn,#collapseBtn{transition:none!important}}
+
+    /* ===== Cheer marquee 2026-12-26: shows only while sidebar collapsed ===== */
+    .cheer-marquee{position:fixed;left:50%;bottom:14px;z-index:89;width:min(640px,calc(100vw - 200px));height:38px;display:flex;align-items:center;gap:4px;padding:0 5px 0 16px;border-radius:999px;background:rgba(247,250,253,.93);border:1px solid #c3d0e0;color:#223149;box-shadow:0 10px 30px rgba(34,49,73,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,18px) scale(.98);transition:opacity .32s ease,transform .45s cubic-bezier(.22,1.25,.36,1),visibility 0s linear .45s,bottom .35s ease}
+    body.sidebar-collapsed .cheer-marquee:not(.dismissed){opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0) scale(1);transition:opacity .32s ease .18s,transform .45s cubic-bezier(.22,1.25,.36,1) .18s,visibility 0s linear .18s,bottom .35s ease}
+    body.focus-mode .cheer-marquee{bottom:80px}
+    .cheer-viewport{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+    .cheer-track{display:flex;width:max-content;animation:cheer-scroll 38s linear infinite;animation-play-state:paused;will-change:transform}
+    body.sidebar-collapsed .cheer-marquee:not(.dismissed) .cheer-track{animation-play-state:running}
+    .cheer-marquee:hover .cheer-track{animation-play-state:paused}
+    .cheer-set{display:flex;gap:52px;padding-right:52px}
+    .cheer-set span{white-space:nowrap;font-size:13.5px;font-weight:700;line-height:38px;letter-spacing:.01em}
+    @keyframes cheer-scroll{to{transform:translateX(-50%)}}
+    .cheer-close{flex:0 0 auto;width:27px;height:27px;border:0;border-radius:999px;background:transparent;color:#5f7189;font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center}
+    .cheer-close:hover{background:#e2eaf6;color:#16202f}
+    .cheer-close:focus-visible{outline:2px solid #33507e;outline-offset:1px}
+    html.dark .cheer-marquee{background:rgba(22,32,47,.93);border-color:#34465f;color:#e8eef7;box-shadow:0 10px 30px rgba(2,6,16,.45)}
+    html.dark .cheer-close{color:#93a7bf}
+    html.dark .cheer-close:hover{background:#2b3d57;color:#fff}
+    html.dark .cheer-close:focus-visible{outline-color:#a9bcd4}
+    body.sidebar-noanim .cheer-marquee{transition:none!important}
+    @media (max-width:899px){
+      .cheer-marquee{left:12px;width:calc(100vw - 122px);transform:translateY(18px) scale(.98)}
+      body.sidebar-collapsed .cheer-marquee:not(.dismissed){transform:translateY(0) scale(1)}
+      .cheer-set span{font-size:13px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .cheer-marquee{transition:none!important}
+      .cheer-track{animation:none!important;transform:none!important}
+    }
 </style>
 <script>try{var _t=localStorage.getItem('ebc-theme');if(_t==='dark'||(!_t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}</script>
 </head>
 <body id="top"><div class="bg-mesh" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="top-progress"><div class="top-progress-fill" id="topProgressFill"></div></div><div class="top-progress-label" id="topProgressLabel">已答 0 / 300</div><button class="expand-btn" id="expandBtn" type="button">☰ 展開左欄</button>
-  <div class="shell">
+  <div class="cheer-marquee" id="cheerMarquee" aria-label="鼓勵訊息"><div class="cheer-viewport" aria-hidden="true"><div class="cheer-track"><div class="cheer-set"><span>加油！刷完這 300 題，檢定穩過 💪</span><span>錯題連對 3 次就移出，一題一題來</span><span>答錯不可怕，看完詳解就是你的</span><span>今天多刷 10 題，考場少慌一點</span><span>左欄收好、專心上線，你可以的</span><span>慢慢來，正確率會自己爬上去</span><span>跟同學一起拚，刷完一起過關 🎉</span></div><div class="cheer-set"><span>加油！刷完這 300 題，檢定穩過 💪</span><span>錯題連對 3 次就移出，一題一題來</span><span>答錯不可怕，看完詳解就是你的</span><span>今天多刷 10 題，考場少慌一點</span><span>左欄收好、專心上線，你可以的</span><span>慢慢來，正確率會自己爬上去</span><span>跟同學一起拚，刷完一起過關 🎉</span></div></div></div><button class="cheer-close" id="cheerClose" type="button" aria-label="關閉鼓勵跑馬燈" title="關閉">×</button></div>
+    <div class="shell">
     <aside class="sidebar">
     <header class="hero">
       <button id="collapseBtn" type="button" title="收合左欄">收合</button> <button id="darkBtn" type="button" title="切換深色模式">深色</button>
@@ -5786,6 +5816,7 @@
       }
     }
     document.body.classList.toggle('sidebar-collapsed',on);
+    if(!on){var _cheer=document.getElementById('cheerMarquee');if(_cheer)_cheer.classList.remove('dismissed');}
     if(sidebarEl){sidebarEl.setAttribute('aria-hidden',on?'true':'false');try{sidebarEl.inert=on;}catch(e){}}
     if(collapseBtnEl)collapseBtnEl.setAttribute('aria-expanded',on?'false':'true');
     if(expandBtnEl)expandBtnEl.setAttribute('aria-expanded',on?'false':'true');
@@ -5803,6 +5834,8 @@
   }
   collapseBtnEl.addEventListener('click',function(){setSidebarCollapsed(true);});
   expandBtnEl.addEventListener('click',function(){setSidebarCollapsed(false);});
+  var cheerEl=document.getElementById('cheerMarquee'), cheerCloseEl=document.getElementById('cheerClose');
+  if(cheerCloseEl&&cheerEl)cheerCloseEl.addEventListener('click',function(){cheerEl.classList.add('dismissed');try{expandBtnEl.focus({preventScroll:true});}catch(e){}});
   try{if(localStorage.getItem('ebc-sidebar')==='1')setSidebarCollapsed(true,true);}catch(e){}
   // 深色模式
   var darkBtn=document.getElementById('darkBtn');

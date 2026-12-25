@@ -380,6 +380,48 @@
     .q-card.flip-in{animation:wrongFlip .6s cubic-bezier(.22,1,.36,1) both;transform-origin:top center;backface-visibility:hidden}
     @media (prefers-reduced-motion:reduce){.q-card.just-correct,.q-card.just-correct .opt.is-correct,.q-card.flip-in,.progress-fill,.progress-fill::after{animation:none}}
 
+
+    /* ===== Sidebar redo + resume 2026-12-26 ===== */
+    @media (min-width:900px){.shell{grid-template-columns:300px minmax(0,1fr);gap:20px}}
+    .sidebar{gap:10px}
+    .sidebar .hero{border-radius:18px;padding:18px 18px 16px;box-shadow:0 14px 32px rgba(49,46,129,.25)}
+    .sidebar .hero::before{content:"EBC · 114–115";display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#c7d2fe;border:1px solid rgba(199,210,254,.45);border-radius:999px;padding:3px 9px;margin-bottom:10px;position:relative;z-index:1}
+    .sidebar .hero-title{font-size:20px;line-height:1.35;letter-spacing:.01em}
+    .sidebar .hero-sub{font-size:11.5px;line-height:1.65;color:#dbeafe;margin-top:7px}
+    .sidebar .score-bar,.sidebar .tool-bar,.sidebar .nav-card,.sidebar .exam-bar{background:rgba(255,255,255,.90);border:1px solid rgba(199,210,254,.75);border-radius:18px;box-shadow:0 8px 24px rgba(49,46,129,.08);padding:14px}
+    .sidebar .score-row{flex-direction:column;align-items:stretch;gap:11px}
+    .sidebar #scoreText{font-size:15px;font-weight:800;color:#1e1b4b;letter-spacing:.01em}
+    .sidebar .score-row>span:last-child{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:7px}
+    .sidebar .mode-btn{border:1px solid #e0e7ff;background:#f5f7ff;color:#3730a3;font-size:12px;font-weight:800;padding:8px 6px;border-radius:10px;min-height:36px;line-height:1.25}
+    .sidebar .mode-btn:hover{background:#eef2ff;transform:translateY(-1px);box-shadow:0 5px 12px rgba(79,70,229,.14)}
+    .sidebar .progress{height:8px;margin-top:11px;background:#e0e7ff}
+    .sidebar .tool-bar{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    .sidebar .search-input{grid-column:1/-1;flex:none;width:100%;min-height:40px;border:1px solid #e0e7ff;border-radius:12px;padding:8px 13px;font-size:13px;background:#f8faff}
+    .sidebar #examBtn{grid-column:1/-1;background:linear-gradient(135deg,#312e81,#4f46e5);color:#fff;border-color:#312e81}
+    .sidebar #redoWrongBtn{grid-column:1/-1}
+    .sidebar .nav-card{display:grid;grid-template-columns:1fr;gap:7px}
+    .sidebar .nav-card:not(#rangeNav) .nav-link{display:flex;align-items:center;gap:10px;text-align:left;flex:none;font-size:12.5px;line-height:1.4;padding:11px 12px;border:1px solid #e0e7ff;border-radius:12px;background:#f8faff;color:#312e81}
+    .sidebar .nav-card:not(#rangeNav) .nav-link::before{flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#e0e7ff;color:#4338ca;font-size:11px;font-weight:900}
+    .sidebar .nav-card:not(#rangeNav) .nav-link:nth-child(1)::before{content:"01"}
+    .sidebar .nav-card:not(#rangeNav) .nav-link:nth-child(2)::before{content:"02"}
+    .sidebar .nav-card:not(#rangeNav) .nav-link:nth-child(3)::before{content:"03"}
+    .sidebar .nav-card:not(#rangeNav) .nav-link.is-active::before{background:rgba(255,255,255,.22);color:#fff}
+    .sidebar #rangeNav{grid-template-columns:repeat(3,1fr)}
+    .sidebar #rangeNav>span{grid-column:1/-1;font-size:13px;letter-spacing:.02em;margin-bottom:1px}
+    .sidebar .range-link{flex:none;padding:9px 4px;border:1px solid #e0e7ff;border-radius:10px;background:#f8faff;font-size:12.5px}
+    .sidebar .range-link:last-child{grid-column:1/-1}
+    .sidebar .nav-link:hover{transform:translateY(-1px);border-color:#a5b4fc;background:#eef2ff;box-shadow:0 5px 12px rgba(79,70,229,.12)}
+    .sidebar .nav-link.is-active{background:linear-gradient(135deg,#312e81,#4f46e5);border-color:#312e81;color:#fff}
+    @keyframes resumePulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.0)}25%{box-shadow:0 0 0 5px rgba(245,158,11,.45)}55%{box-shadow:0 0 0 2px rgba(245,158,11,.25)}}
+    .q-card.resume-highlight{border-color:#f59e0b!important;animation:resumePulse 1.1s ease-in-out 2}
+    @media (max-width:899px){
+      .sidebar .hero{padding:16px}
+      .sidebar .hero-title{font-size:19px}
+      .sidebar .score-bar,.sidebar .tool-bar,.sidebar .nav-card{padding:12px;border-radius:16px}
+      .sidebar .nav-card:not(#rangeNav) .nav-link{flex:none}
+    }
+    @media (prefers-reduced-motion:reduce){.q-card.resume-highlight{animation:none}}
+
 </style>
 </head>
 <body id="top"><div class="bg-mesh" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -4483,7 +4525,7 @@
     }
     if(ok&&!restoring){card.classList.remove('just-correct');void card.offsetWidth;card.classList.add('just-correct');setTimeout(function(){card.classList.remove('just-correct');},650);}
     progress[card.id]={picked:picked.map(function(k){var o=card.querySelector('.opt[data-key="'+k+'"]');return o?o._origKey:k;}),ok:ok};
-    if(!restoring){saveProgress(); saveWrong(); if(filter.wrongOnly)applyFilter();}
+    if(!restoring){saveProgress(); saveWrong(); try{localStorage.setItem('ebc-last-pos',JSON.stringify({id:card.id,ts:Date.now()}));}catch(e){} if(filter.wrongOnly)applyFilter();}
     update();
   }
   function resetCard(card){
@@ -4738,7 +4780,7 @@
   });
   // 重新開始：清進度（錯題本保留）
   document.getElementById('resetBtn').addEventListener('click',function(){
-    try{localStorage.removeItem('ebc-progress');}catch(e){}
+    try{localStorage.removeItem('ebc-progress');localStorage.removeItem('ebc-last-pos');}catch(e){}
     location.reload();
   });
   if('IntersectionObserver' in window){
@@ -4746,6 +4788,23 @@
     document.querySelectorAll('.card').forEach(function(c){io.observe(c);});
   }else{document.querySelectorAll('.card').forEach(function(c){c.classList.add('in');});}
   applyFilter();
+  // 紀錄最後答題點：重開自動捲回上次答的那題（舊進度無紀錄時用進度最後一筆）
+  (function(){
+    if(location.hash&&location.hash!=='#top')return;
+    var lastId=null;
+    try{var _lp=JSON.parse(localStorage.getItem('ebc-last-pos')||'null');if(_lp&&_lp.id)lastId=_lp.id;}catch(e){}
+    if(!lastId){var _keys=Object.keys(progress);if(_keys.length)lastId=_keys[_keys.length-1];}
+    if(!lastId)return;
+    var target=document.getElementById(lastId);
+    if(!target||target.style.display==='none')return;
+    setTimeout(function(){
+      target.classList.add('in');
+      var y=absoluteTop(target)-(window.innerWidth>=900?72:12);
+      window.scrollTo({top:Math.max(0,y),behavior:'auto'});
+      target.classList.add('resume-highlight');
+      setTimeout(function(){target.classList.remove('resume-highlight');},2400);
+    },380);
+  })();
 })();
 </script>
 

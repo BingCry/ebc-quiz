@@ -5307,9 +5307,9 @@
     card.querySelectorAll('.opt').forEach(function(o){
       o.classList.add('locked'); o.classList.remove('is-selected');
       var k=o.dataset.key, isAns=ans.indexOf(k)>-1, isPick=picked.indexOf(k)>-1;
-      if(isAns&&isPick){o.classList.add('is-correct');o.insertAdjacentHTML('beforeend','<span class="opt-tag">✓ 正解</span>');}
-      else if(isAns){o.classList.add('is-correct','is-missed');o.insertAdjacentHTML('beforeend','<span class="opt-tag">✓ 正解</span>');}
-      else if(isPick){o.classList.add('is-wrong');o.insertAdjacentHTML('beforeend','<span class="opt-tag">✗ 你選的</span>');}
+      if(isAns&&isPick){o.classList.add('is-correct');o.insertAdjacentHTML('beforeend','<span class="opt-tag">✓ 你選的・正解</span>');}
+      else if(isAns){o.classList.add('is-correct','is-missed');o.insertAdjacentHTML('beforeend','<span class="opt-tag">✓ 正解'+(ans.length>1?'（漏選）':'')+'</span>');}
+      else if(isPick){o.classList.add('is-wrong');o.insertAdjacentHTML('beforeend','<span class="opt-tag">✗ 你選的'+(ans.length>1?'・多選':'')+'</span>');}
       else o.classList.add('is-dim');
     });
     var fb=card.querySelector('.feedback-box'), title=fb.querySelector('.feedback-title');
